@@ -1,0 +1,68 @@
+/** Diccionario es (workflow): pasos, estados, progreso, redirecciones y salida de una simulación (design 19.2). */
+export const workflow = {
+  assessment: {
+    steps: {
+      'read-source-code': { name: 'Lectura del código fuente' },
+      'read-documentation': { name: 'Lectura de la documentación técnica' },
+      'understand-architecture': { name: 'Comprensión de la arquitectura de la aplicación' },
+      'evaluate-dependencies': { name: 'Evaluación de las dependencias tecnológicas' },
+      'evaluate-rules': { name: 'Evaluación de las reglas de modernización' },
+      'identify-technical-debt': { name: 'Identificación de la deuda técnica' },
+      'generate-recommendations': { name: 'Generación de recomendaciones de modernización' },
+      'generate-report': { name: 'Generación del informe de evaluación' },
+    },
+  },
+  generation: {
+    steps: {
+      'analyze-requirements': { name: 'Análisis de los requisitos de negocio' },
+      'define-architecture': { name: 'Definición de la arquitectura de la aplicación' },
+      'design-data': { name: 'Diseño de estructuras de datos y relaciones' },
+      'generate-synthetic-data': { name: 'Generación de datos sintéticos' },
+      'create-screens': { name: 'Creación de las pantallas de la aplicación' },
+      'implement-logic': { name: 'Implementación de la lógica de negocio' },
+      'refine-ux': { name: 'Refinamiento de UI/UX' },
+      'validate-functionality': { name: 'Validación de la funcionalidad de la aplicación' },
+      'generate-application': { name: 'Generación de la aplicación final' },
+      'prepare-cloud-architecture': { name: 'Preparación de la arquitectura en la nube propuesta' },
+    },
+  },
+  status: {
+    pending: 'Pendiente',
+    'in-progress': 'En curso',
+    completed: 'Completado',
+    failed: 'Error',
+  },
+  simulationStatus: {
+    idle: 'Sin iniciar',
+    running: 'En ejecución',
+    completed: 'Completada',
+    failed: 'Con error',
+  },
+  redirect: {
+    noApplication: 'Volvió al inicio del flujo porque no hay una aplicación seleccionada.',
+    noAssessment: 'Volvió al inicio del flujo porque aún no hay una evaluación completada.',
+    noSource: 'Volvió al inicio del flujo porque no hay un origen de aplicación elegido.',
+    noGeneration: 'Volvió al inicio del flujo porque aún no hay una aplicación generada.',
+  },
+  leave: {
+    title: '¿Cancelar la simulación en curso?',
+    description: 'Si sale ahora, la simulación se cancelará y se perderá su progreso.',
+    confirm: 'Cancelar simulación',
+    stay: 'Seguir aquí',
+  },
+  simulation: {
+    stepAnnouncement: 'Paso {position} de {total}: {label}',
+    currentStep: 'Paso {position} de {total}: {label}',
+    completedAnnouncement: 'Simulación completada.',
+    failedAnnouncement: 'La simulación falló. {message}',
+    waiting: 'Preparando la simulación…',
+    liveRegion: 'Estado de la simulación',
+    percentValue: '{percent:percent}',
+    activityLabel: 'Actividad actual',
+    errorTitle: 'La simulación se detuvo',
+    failedStep: 'Paso con error: {label}',
+    completedTitle: 'Simulación completada',
+    progressBar: 'Progreso de la simulación',
+    stepList: 'Pasos de la simulación',
+  },
+} as const

@@ -1,0 +1,150 @@
+import type { Messages } from '@/i18n/messages'
+
+/** Dicionário pt-BR (modernization). Nomes de tecnologia e versão não são texto do dicionário (A23). */
+export const modernization: Messages['modernization'] = {
+  catalog: {
+    title: 'Selecione a aplicação a modernizar',
+    description: 'Pesquise no catálogo de sistemas legados, filtre por tecnologia, complexidade ou criticidade e escolha um para avaliar.',
+    listLabel: 'Catálogo de aplicações legadas',
+    searchLabel: 'Pesquisar aplicações',
+    searchPlaceholder: 'Nome, descrição ou tecnologia',
+    count: { one: '{visible} de {count} aplicação', other: '{visible} de {count} aplicações' },
+    clearFilters: 'Limpar filtros',
+    filtersButton: 'Filtros',
+    filtersButtonCount: 'Filtros ({count} ativos)',
+    filtersTitle: 'Filtrar aplicações',
+    filtersDescription: 'Os filtros são combinados entre si e com a pesquisa.',
+    apply: 'Ver resultados',
+    technology: 'Tecnologia',
+    complexity: 'Complexidade',
+    criticality: 'Criticidade',
+    all: 'Todas',
+    emptyTitle: 'Nenhuma aplicação corresponde',
+    emptyDescription: 'Tente outro termo de pesquisa ou remova alguns filtros.',
+    errorTitle: 'Não foi possível carregar o catálogo',
+    loading: 'Carregando o catálogo de aplicações…',
+    selectApplication: 'Selecionar {name}',
+    selected: 'Aplicação selecionada',
+    noSelection: 'Você ainda não selecionou uma aplicação.',
+    hiddenNotice: 'A aplicação selecionada está oculta pelos filtros atuais.',
+    start: 'Iniciar avaliação',
+    ageYears: { one: '{count} ano', other: '{count} anos' },
+    columns: {
+      select: 'Escolher',
+      name: 'Nome',
+      description: 'Descrição',
+      technology: 'Tecnologia',
+      version: 'Versão',
+      age: 'Idade',
+      complexity: 'Complexidade',
+      criticality: 'Criticidade',
+    },
+    apps: {
+      'legacy-01': {
+        name: 'Núcleo de Contas Correntes',
+        description: 'Processamento em lote noturno de saldos, créditos e débitos de contas correntes.',
+      },
+      'legacy-02': {
+        name: 'Liquidação de Sinistros',
+        description: 'Cálculo de indenizações e reservas técnicas para apólices de seguros gerais.',
+      },
+      'legacy-03': {
+        name: 'Emissão de Apólices Coletivas',
+        description: 'Geração mensal de apólices e endossos para convênios com empresas.',
+      },
+      'legacy-04': {
+        name: 'Plataforma de Pagamentos a Fornecedores',
+        description: 'Gestão de ordens de pagamento, folhas de fornecedores e conciliação bancária.',
+      },
+      'legacy-05': {
+        name: 'Portal de Autoatendimento de Clientes',
+        description: 'Site para consultar produtos contratados, extratos e solicitações.',
+      },
+      'legacy-06': {
+        name: 'Gestor de Contratos Comerciais',
+        description: 'Repositório e fluxo de aprovação de contratos com fornecedores e clientes.',
+      },
+      'legacy-07': {
+        name: 'Sistema de Faturamento Eletrônico',
+        description: 'Emissão, assinatura e envio de documentos fiscais eletrônicos.',
+      },
+      'legacy-08': {
+        name: 'Controle de Ativo Imobilizado',
+        description: 'Registro, depreciação e baixas do ativo imobilizado por centro de custo.',
+      },
+      'legacy-09': {
+        name: 'Administração de Armazéns',
+        description: 'Controle de estoques, localizações e expedições de armazéns regionais.',
+      },
+      'legacy-10': {
+        name: 'Agenda de Clínica Odontológica',
+        description: 'Agendamento de consultas, prontuários básicos e cobrança de pacientes.',
+      },
+      'legacy-11': {
+        name: 'Gestão da Folha de Pagamento',
+        description: 'Cálculo de salários e descontos legais e geração de holerites.',
+      },
+      'legacy-12': {
+        name: 'Central de Ajuda Interna',
+        description: 'Registro e acompanhamento de incidentes e solicitações de suporte de TI.',
+      },
+      'legacy-13': {
+        name: 'Loja Virtual Corporativa',
+        description: 'Catálogo de produtos, carrinho de compras e entrega para clientes empresariais.',
+      },
+      'legacy-14': {
+        name: 'Intranet de Benefícios',
+        description: 'Publicação de benefícios, convênios e notícias para os colaboradores.',
+      },
+      'legacy-15': {
+        name: 'Sistema Integrado de Planejamento, Acompanhamento e Controle de Obras de Infraestrutura Pública Regional',
+        description:
+          'Aplicação monolítica que reúne o planejamento orçamentário, o acompanhamento físico e financeiro de obras, a gestão de licitações e contratos, o controle de medições de pagamento, a coordenação com inspetores técnicos em campo e a emissão de relatórios mensais para órgãos fiscalizadores. Seu código acumula mais de duas décadas de alterações sucessivas feitas por equipes diferentes, com regras de negócio embutidas em procedimentos armazenados e documentação parcial.',
+      },
+    },
+  },
+  complexity: { low: 'Baixa', medium: 'Média', high: 'Alta', 'very-high': 'Muito alta' },
+  criticality: { low: 'Baixa', medium: 'Média', high: 'Alta', 'mission-critical': 'Missão crítica' },
+  assessment: {
+    title: 'Avaliação da aplicação',
+    description: 'Analisando {name} com o mecanismo de avaliação simulado.',
+    completedDescription: 'A avaliação terminou. Continue para ver o relatório.',
+    back: 'Voltar à seleção',
+    stepLabels: 'Etapas da avaliação',
+  },
+  report: {
+    title: 'Relatório de avaliação',
+    description: 'Resumo da avaliação simulada da aplicação selecionada.',
+    loading: 'Carregando o relatório de avaliação…',
+    errorTitle: 'Não foi possível carregar o relatório',
+    summaryTitle: 'Aplicação avaliada',
+    metadataTitle: 'Dados do relatório',
+    status: 'Status',
+    statusValue: { completed: 'Concluída' },
+    engine: { simulated: 'Mecanismo de avaliação simulado' },
+    fields: {
+      name: 'Nome',
+      description: 'Descrição',
+      technology: 'Tecnologia',
+      version: 'Versão',
+      age: 'Idade',
+      complexity: 'Complexidade',
+      criticality: 'Criticidade',
+      reportId: 'Identificador do relatório',
+      assessmentId: 'Identificador da avaliação',
+      generatedAt: 'Gerado em',
+      duration: 'Duração da avaliação',
+      engine: 'Mecanismo',
+    },
+    placeholderTitle: 'Conteúdo de exemplo (espaço reservado)',
+    placeholderNote:
+      'Este relatório não é real. O conteúdo definitivo (achados, dívida técnica e recomendações) será incorporado em uma fase posterior e substituirá este espaço reservado.',
+    placeholderSections: {
+      findings: 'Achados da avaliação',
+      debt: 'Dívida técnica identificada',
+      recommendations: 'Recomendações de modernização',
+    },
+    restart: 'Recomeçar',
+    backToStart: 'Voltar ao início',
+  },
+}

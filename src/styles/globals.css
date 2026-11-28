@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens (design 13.4). Valores HSL equivalentes a los hex del diseño. */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%; /* #0F172A */
+    --surface: 210 40% 98%; /* #F8FAFC */
+    --muted: 210 40% 96%; /* #F1F5F9 */
+    --muted-foreground: 215 19% 35%; /* #475569 */
+    --border: 214 32% 91%; /* #E2E8F0 */
+    /* Borde de controles de formulario (WCAG 1.4.11, >= 3:1). --border queda sutil para divisores decorativos. */
+    --input: 215 16% 47%; /* #64748B */
+    --navy-900: 219 72% 15%; /* #0B1F44 */
+    --primary: 224 76% 48%; /* #1D4ED8 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --accent-ai: 263 70% 50%; /* #6D28D9 */
+    --accent-cyan: 192 82% 31%; /* #0E7490 */
+    --success: 142 72% 29%; /* #15803D */
+    --warning: 26 90% 37%; /* #B45309 */
+    --destructive: 0 74% 42%; /* #B91C1C */
+    --destructive-foreground: 0 0% 100%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --ring: 224 76% 48%;
+    --radius: 0.75rem;
+    --primary-soft: 214 100% 97%; /* #EFF6FF */
+    --accent-ai-soft: 270 100% 98%; /* #FAF5FF */
+    --accent-cyan-soft: 183 100% 96%; /* #ECFEFF */
+    --success-soft: 138 76% 97%;
+    --warning-soft: 48 100% 96%;
+    --shadow-card: 0 1px 2px 0 hsl(222 47% 11% / 0.05), 0 1px 3px 0 hsl(222 47% 11% / 0.06);
+    --shadow-raised: 0 4px 6px -2px hsl(222 47% 11% / 0.05), 0 12px 24px -6px hsl(222 47% 11% / 0.12);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    background-color: hsl(var(--background));
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-base leading-normal text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply leading-tight text-navy-900;
+  }
+
+  /* Anillo de foco visible, 2 px con desplazamiento de 2 px (Req 18.2). */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

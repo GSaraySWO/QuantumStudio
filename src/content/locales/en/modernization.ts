@@ -1,0 +1,150 @@
+import type { Messages } from '@/i18n/messages'
+
+/** English dictionary (modernization). Technology and version names are not dictionary text (A23). */
+export const modernization: Messages['modernization'] = {
+  catalog: {
+    title: 'Select the application to modernize',
+    description: 'Search the catalog of legacy systems, filter by technology, complexity or criticality, and choose one to assess.',
+    listLabel: 'Legacy application catalog',
+    searchLabel: 'Search applications',
+    searchPlaceholder: 'Name, description or technology',
+    count: { one: '{visible} of {count} application', other: '{visible} of {count} applications' },
+    clearFilters: 'Clear filters',
+    filtersButton: 'Filters',
+    filtersButtonCount: 'Filters ({count} active)',
+    filtersTitle: 'Filter applications',
+    filtersDescription: 'Filters are combined with each other and with the search.',
+    apply: 'Show results',
+    technology: 'Technology',
+    complexity: 'Complexity',
+    criticality: 'Criticality',
+    all: 'All',
+    emptyTitle: 'No application matches',
+    emptyDescription: 'Try another search term or remove some filters.',
+    errorTitle: 'The catalog could not be loaded',
+    loading: 'Loading the application catalog…',
+    selectApplication: 'Select {name}',
+    selected: 'Selected application',
+    noSelection: 'You have not selected an application yet.',
+    hiddenNotice: 'The selected application is hidden by the current filters.',
+    start: 'Start assessment',
+    ageYears: { one: '{count} year', other: '{count} years' },
+    columns: {
+      select: 'Choose',
+      name: 'Name',
+      description: 'Description',
+      technology: 'Technology',
+      version: 'Version',
+      age: 'Age',
+      complexity: 'Complexity',
+      criticality: 'Criticality',
+    },
+    apps: {
+      'legacy-01': {
+        name: 'Checking Accounts Core',
+        description: 'Nightly batch processing of balances, credits and debits on checking accounts.',
+      },
+      'legacy-02': {
+        name: 'Claims Settlement',
+        description: 'Calculation of indemnities and technical reserves for general insurance policies.',
+      },
+      'legacy-03': {
+        name: 'Group Policy Issuance',
+        description: 'Monthly issuance of policies and endorsements for corporate agreements.',
+      },
+      'legacy-04': {
+        name: 'Supplier Payments Platform',
+        description: 'Management of payment orders, supplier payrolls and bank reconciliation.',
+      },
+      'legacy-05': {
+        name: 'Customer Self-Service Portal',
+        description: 'Website to check contracted products, account statements and requests.',
+      },
+      'legacy-06': {
+        name: 'Commercial Contract Manager',
+        description: 'Repository and approval workflow for contracts with suppliers and customers.',
+      },
+      'legacy-07': {
+        name: 'Electronic Invoicing System',
+        description: 'Issuance, signing and submission of electronic tax documents.',
+      },
+      'legacy-08': {
+        name: 'Fixed Asset Control',
+        description: 'Registration, depreciation and disposal of fixed assets by cost center.',
+      },
+      'legacy-09': {
+        name: 'Warehouse Management',
+        description: 'Control of stock, locations and shipments of regional warehouses.',
+      },
+      'legacy-10': {
+        name: 'Dental Clinic Scheduler',
+        description: 'Appointment scheduling, basic clinical records and patient billing.',
+      },
+      'legacy-11': {
+        name: 'Payroll Management',
+        description: 'Calculation of salaries and statutory deductions, and generation of pay slips.',
+      },
+      'legacy-12': {
+        name: 'Internal Help Desk',
+        description: 'Logging and tracking of IT incidents and support requests.',
+      },
+      'legacy-13': {
+        name: 'Corporate Online Store',
+        description: 'Product catalog, shopping cart and delivery for business customers.',
+      },
+      'legacy-14': {
+        name: 'Benefits Intranet',
+        description: 'Publication of benefits, agreements and news for employees.',
+      },
+      'legacy-15': {
+        name: 'Integrated System for Planning, Tracking and Control of Regional Public Infrastructure Works',
+        description:
+          'Monolithic application that brings together budget planning, physical and financial tracking of works, management of tenders and contracts, control of payment statements, coordination with technical inspectors in the field and the issuance of monthly reports for oversight bodies. Its code has accumulated more than two decades of successive changes made by different teams, with business rules embedded in stored procedures and partial documentation.',
+      },
+    },
+  },
+  complexity: { low: 'Low', medium: 'Medium', high: 'High', 'very-high': 'Very high' },
+  criticality: { low: 'Low', medium: 'Medium', high: 'High', 'mission-critical': 'Mission critical' },
+  assessment: {
+    title: 'Application assessment',
+    description: 'Analyzing {name} with the simulated assessment engine.',
+    completedDescription: 'The assessment is finished. Continue to see the report.',
+    back: 'Back to selection',
+    stepLabels: 'Assessment steps',
+  },
+  report: {
+    title: 'Assessment report',
+    description: 'Summary of the simulated assessment of the selected application.',
+    loading: 'Loading the assessment report…',
+    errorTitle: 'The report could not be loaded',
+    summaryTitle: 'Assessed application',
+    metadataTitle: 'Report details',
+    status: 'Status',
+    statusValue: { completed: 'Completed' },
+    engine: { simulated: 'Simulated assessment engine' },
+    fields: {
+      name: 'Name',
+      description: 'Description',
+      technology: 'Technology',
+      version: 'Version',
+      age: 'Age',
+      complexity: 'Complexity',
+      criticality: 'Criticality',
+      reportId: 'Report identifier',
+      assessmentId: 'Assessment identifier',
+      generatedAt: 'Generated on',
+      duration: 'Assessment duration',
+      engine: 'Engine',
+    },
+    placeholderTitle: 'Sample content (placeholder)',
+    placeholderNote:
+      'This report is not real. The final content (findings, technical debt and recommendations) will be added in a later phase and will replace this placeholder.',
+    placeholderSections: {
+      findings: 'Assessment findings',
+      debt: 'Identified technical debt',
+      recommendations: 'Modernization recommendations',
+    },
+    restart: 'Start over',
+    backToStart: 'Back to start',
+  },
+}
