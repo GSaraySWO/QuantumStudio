@@ -137,9 +137,9 @@ export const modernization = {
       duration: 'Duración del proceso',
       engine: 'Motor',
     },
-    placeholderTitle: 'Informe de referencia',
+    placeholderTitle: 'Informe de resultado',
     placeholderNote:
-      'Este informe corresponde a la tecnología seleccionada y no a un análisis individual del código fuente. Su contenido se muestra en el idioma original.',
+      '.',
     openFullscreen: 'Mostrar en pantalla completa',
     previewTitle: 'Informe de referencia para {name}',
     sampleLoading: 'Cargando el informe de referencia…',
