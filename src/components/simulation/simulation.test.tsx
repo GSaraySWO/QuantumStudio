@@ -116,7 +116,7 @@ describe('ActivityMessage', () => {
     expect(region).toHaveAttribute('aria-live', 'polite')
     expect(region).toBeEmptyDOMElement()
     rerender(<ActivityMessage message={{ key: 'activity.assessment.read-source-code.m1', params: { name: 'Core' } }} />)
-    expect(screen.getByRole('status')).toHaveTextContent('Leyendo el código fuente de Core…')
+    expect(screen.getByRole('status')).toHaveTextContent('Etapa de código fuente: Core…')
   })
 })
 describe('SimulationErrorPanel', () => {
@@ -168,7 +168,7 @@ describe('SimulationView', () => {
   it('en ejecución muestra porcentaje, actividad y pasos, sin paneles finales', async () => {
     const { container } = render(<SimulationView state={state(assessmentIds)} stepKind="assessment" onRetry={noop} onBack={noop} onContinue={noop} reducedMotion />)
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '25')
-    expect(screen.getByText('Evaluando las dependencias tecnológicas de Core…')).toBeInTheDocument()
+    expect(screen.getByText('Etapa de dependencias tecnológicas: Core…')).toBeInTheDocument()
     expect(screen.getByText(t('workflow.simulationStatus.running'))).toBeInTheDocument()
     expect(screen.queryByRole('alert')).toBeNull()
     expect(screen.queryByRole('button')).toBeNull()

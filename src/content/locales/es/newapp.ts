@@ -65,7 +65,7 @@ export const newapp = {
     invalidSummary: 'Revise los campos marcados antes de continuar.',
   },
   generation: {
-    description: 'Generando {name} con el motor de generación simulado.',
+    description: 'Preparando el resultado para {name}.',
     descriptionTemplate: 'Generando la aplicación a partir de la plantilla seleccionada.',
     completedDescription: 'La generación terminó. Continúe para ver el resultado.',
     back: 'Volver al origen',
@@ -73,7 +73,7 @@ export const newapp = {
   result: {
     restart: 'Reiniciar',
     appTitle: 'Aplicación generada',
-    appDescription: 'Aplicación simulada con datos sintéticos, lista para abrir en una pestaña nueva.',
+    appDescription: 'Archivo HTML con datos incluidos, listo para abrir en una pestaña nueva.',
     appLoading: 'Generando la aplicación…',
     appErrorTitle: 'No se pudo generar la aplicación',
     source: { template: 'Plantilla', custom: 'Aplicación personalizada' },

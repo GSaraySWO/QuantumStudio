@@ -5,12 +5,12 @@ export const scenarios: Messages['scenarios'] = {
   selector: {
     title: 'Quantum Studio',
     subtitle: 'Modernize legacy systems. Build the next generation of applications.',
-    eyebrow: 'AI-assisted demonstration',
+    eyebrow: 'Application tools',
   },
   modernization: {
     title: 'Quantum App Modernization',
     navLabel: 'Modernization',
-    description: 'Assess a legacy system and get a simulated report with modernization recommendations.',
+    description: 'Select a legacy system and explore a reference report for its technology.',
     action: 'Start modernization',
     badges: { assessment: 'Assessment', aws: 'AWS' },
   },

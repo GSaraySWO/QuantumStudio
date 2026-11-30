@@ -2,7 +2,7 @@ import fc from 'fast-check'
 import { catalogs } from '@/i18n/catalogs'
 import type { Catalogs } from '@/i18n/translator'
 import { placeholderSignature } from '@/i18n/placeholders'
-import { checkCatalogs, describeProblems, expectKeysResolveInAllLocales, flattenCatalog } from '@/test/localeFixtures'
+import { checkCatalogs, describeProblems, expectKeysResolveInAllLocales, flattenCatalog, textsOf } from '@/test/localeFixtures'
 
 describe('diccionarios: completitud y gramática (design 14.8)', () => {
   it('los tres idiomas están completos y sin problemas', () => {
@@ -14,6 +14,14 @@ describe('diccionarios: completitud y gramática (design 14.8)', () => {
     const base = [...flattenCatalog(catalogs.es as never).keys()].sort()
     expect([...flattenCatalog(catalogs.en as never).keys()].sort()).toEqual(base)
     expect([...flattenCatalog(catalogs['pt-BR'] as never).keys()].sort()).toEqual(base)
+  })
+
+  it.each(['es', 'en', 'pt-BR'] as const)('%s no presenta avisos de demostración en la interfaz principal', (locale) => {
+    const forbidden = /\b(?:simulaci[oó]n|simulaci[oó]nes|simulad[ao]s?|simulaç[aã]o|simulat(?:ion|ed|e)|demostraci[oó]n|demonstraç[aã]o|demonstration|demo|mock|prueba|teste|testing)\b/i
+    for (const [key, leaf] of flattenCatalog(catalogs[locale])) {
+      if (key === 'modernization.report.engine.simulated') continue
+      for (const text of textsOf(leaf)) expect(text, `${locale}: ${key}`).not.toMatch(forbidden)
+    }
   })
 
   it('expectKeysResolveInAllLocales acepta claves existentes y rechaza las que faltan', () => {

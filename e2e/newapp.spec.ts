@@ -16,14 +16,14 @@ test('J-B plantilla: generación, aplicación en una pestaña nueva, arquitectur
   const errors = collectConsoleErrors(page)
   await startFromTemplate(page, 0)
   await expect(page.getByRole('heading', { level: 1, name: 'Desarrollo: generación' })).toBeVisible()
-  await expect(page.getByRole('list', { name: 'Pasos de la simulación' }).getByRole('listitem')).toHaveCount(10)
+  await expect(page.getByRole('list', { name: 'Pasos del proceso' }).getByRole('listitem')).toHaveCount(10)
   await expect(page.getByRole('heading', { level: 1, name: 'Desarrollo: resultado' })).toBeVisible({ timeout: 25_000 })
 
   await expect(page.getByRole('heading', { level: 2, name: 'Aplicación generada' })).toBeVisible()
   await expect(page.getByRole('heading', { level: 2, name: 'Arquitectura AWS propuesta' })).toBeVisible()
   await expect(page.getByRole('heading', { level: 2, name: 'Comparación de costos por región' })).toBeVisible()
   await expect(page.getByText('AWS no tiene una región en Chile.', { exact: false })).toBeVisible()
-  await expect(page.getByText('Todos los precios son estimaciones simuladas', { exact: false })).toBeVisible()
+  await expect(page.getByText('Todos los precios son estimaciones ilustrativas', { exact: false })).toBeVisible()
   await expect(page.getByText('Más económica').first()).toBeVisible()
   await expectNoHorizontalOverflow(page)
 

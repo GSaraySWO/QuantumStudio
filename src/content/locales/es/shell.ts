@@ -10,7 +10,6 @@ export const shell = {
     mainLabel: 'Navegación principal',
     backToStart: 'Inicio',
   },
-  footer: { disclaimer: 'Demostración con datos simulados' },
   stepOf: 'Paso {current} de {total}',
   workflowProgress: 'Progreso del flujo',
   steps: {

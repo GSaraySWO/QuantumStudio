@@ -14,7 +14,7 @@ export const cost = {
   regionWithSuffix: '{name} — {suffix}',
   notice: {
     noChileRegion: 'AWS no tiene una región en Chile. {region} se muestra como alternativa regional para Chile.',
-    illustrative: 'Todos los precios son estimaciones simuladas e ilustrativas en USD y no corresponden a precios oficiales de AWS.',
+    illustrative: 'Todos los precios son estimaciones ilustrativas en USD y no corresponden a precios oficiales de AWS.',
   },
   usageProfileTitle: 'Perfil de uso supuesto',
   usageProfileDescription: 'Las estimaciones varían según los servicios seleccionados y este perfil de uso.',

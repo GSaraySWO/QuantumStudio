@@ -12,7 +12,6 @@ export const shell: Messages['shell'] = {
     mainLabel: 'Main navigation',
     backToStart: 'Home',
   },
-  footer: { disclaimer: 'Demonstration with simulated data' },
   stepOf: 'Step {current} of {total}',
   workflowProgress: 'Workflow progress',
   steps: {

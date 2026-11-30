@@ -4,7 +4,7 @@ import type { Messages } from '@/i18n/messages'
 export const architecture: Messages['architecture'] = {
   title: 'Arquitetura AWS proposta',
   description: 'Serviços da AWS e relacionamentos que sustentariam a aplicação gerada.',
-  disclaimer: 'Proposta gerada por uma simulação. Não é um projeto validado.',
+  disclaimer: 'Esta proposta não é um projeto validado.',
   usersName: 'Usuários',
   usersLabel: 'Usuários',
   layers: {

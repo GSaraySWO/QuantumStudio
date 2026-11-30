@@ -2,8 +2,8 @@
 export const errors = {
   generic: 'Ocurrió un error inesperado. Intente nuevamente.',
   service: {
-    SIMULATED_FAILURE: 'La simulación falló en este paso. Puede reintentar desde el paso fallido.',
-    NETWORK: 'No se pudo completar la solicitud simulada por un problema de conexión.',
+    SIMULATED_FAILURE: 'El proceso falló en este paso. Puede reintentar desde el paso fallido.',
+    NETWORK: 'No se pudo completar la solicitud por un problema de conexión.',
     TIMEOUT: 'La operación tardó más de lo esperado. Intente nuevamente.',
     NOT_FOUND: 'No se encontró el recurso solicitado.',
     VALIDATION: 'Los datos ingresados no son válidos. Revise los campos e intente nuevamente.',

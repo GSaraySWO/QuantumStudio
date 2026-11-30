@@ -14,9 +14,8 @@ describe('Aplicación base', () => {
     expect(await screen.findByRole('heading', { level: 1, name: esText('scenarios.selector.title') })).toBeInTheDocument()
     expect(screen.getAllByRole('banner')).toHaveLength(1)
     expect(screen.getAllByRole('main')).toHaveLength(1)
-    expect(screen.getAllByRole('contentinfo')).toHaveLength(1)
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    expect(screen.getByText(esText('shell.footer.disclaimer'))).toBeInTheDocument()
+    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument()
   })
 
   it('declara el idioma español en index.html', () => {

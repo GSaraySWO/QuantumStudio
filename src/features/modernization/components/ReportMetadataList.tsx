@@ -17,7 +17,6 @@ export function ReportMetadataList({ metadata }: { metadata: ReportMetadata }) {
         <LabeledValue label={t('modernization.report.fields.assessmentId')} value={metadata.assessmentId} />
         <LabeledValue label={t('modernization.report.fields.generatedAt')} value={formatters.dateTime(metadata.generatedAt)} />
         <LabeledValue label={t('modernization.report.fields.duration')} value={formatters.duration(metadata.durationMs)} />
-        <LabeledValue label={t('modernization.report.fields.engine')} value={t(`modernization.report.engine.${metadata.engine}`)} />
       </div>
     </section>
   )

@@ -1,0 +1,1 @@
+No ejecutes Playwright ni pruebas en navegador salvo que te lo pida explícitamente. Usa pruebas unitarias, compilación y tipos cuando corresponda.

@@ -4,8 +4,8 @@ import type { Messages } from '@/i18n/messages'
 export const errors: Messages['errors'] = {
   generic: 'Ocorreu um erro inesperado. Tente novamente.',
   service: {
-    SIMULATED_FAILURE: 'A simulação falhou nesta etapa. Você pode tentar novamente a partir da etapa com falha.',
-    NETWORK: 'Não foi possível concluir a solicitação simulada por um problema de conexão.',
+    SIMULATED_FAILURE: 'O processo falhou nesta etapa. Você pode tentar novamente a partir da etapa com falha.',
+    NETWORK: 'Não foi possível concluir a solicitação por um problema de conexão.',
     TIMEOUT: 'A operação demorou mais do que o esperado. Tente novamente.',
     NOT_FOUND: 'O recurso solicitado não foi encontrado.',
     VALIDATION: 'Os dados informados não são válidos. Revise os campos e tente novamente.',

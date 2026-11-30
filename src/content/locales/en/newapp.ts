@@ -67,7 +67,7 @@ export const newapp: Messages['newapp'] = {
     invalidSummary: 'Review the highlighted fields before continuing.',
   },
   generation: {
-    description: 'Generating {name} with the simulated generation engine.',
+    description: 'Preparing the result for {name}.',
     descriptionTemplate: 'Generating the application from the selected template.',
     completedDescription: 'The generation is finished. Continue to see the result.',
     back: 'Back to source',
@@ -75,7 +75,7 @@ export const newapp: Messages['newapp'] = {
   result: {
     restart: 'Start over',
     appTitle: 'Generated application',
-    appDescription: 'Simulated application with synthetic data, ready to open in a new tab.',
+    appDescription: 'An HTML file with included data, ready to open in a new tab.',
     appLoading: 'Generating the application…',
     appErrorTitle: 'The application could not be generated',
     source: { template: 'Template', custom: 'Custom application' },

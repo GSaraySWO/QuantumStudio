@@ -50,7 +50,7 @@ describe('Recorrido de modernización', () => {
     // Al completar navega solo al informe.
     expect(await screen.findByRole('heading', { level: 1, name: esText('shell.routeTitles.modernizationReport') }, { timeout: 8000 })).toBeInTheDocument()
     expect(await screen.findByText(esText('modernization.report.placeholderTitle'))).toBeInTheDocument()
-    expect(screen.getByText(esText('modernization.report.engine.simulated'))).toBeInTheDocument()
+    expect(screen.getByText(esText('modernization.report.placeholderNote'))).toBeInTheDocument()
     expect(screen.getByText(esText('modernization.report.statusValue.completed'))).toBeInTheDocument()
 
     await user.click(screen.getAllByRole('button', { name: esText('modernization.report.restart') })[0]!)

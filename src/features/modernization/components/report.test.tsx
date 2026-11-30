@@ -2,7 +2,7 @@ import type { ComponentType } from 'react'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import userEvent from '@testing-library/user-event'
-import { act, render, screen } from '@/test/render'
+import { act, render, screen, setTestLocale } from '@/test/render'
 import { tFor } from '@/test/localeFixtures'
 import { testAppDescription, testAppName, testLegacyApps } from '@/test/legacyFixtures'
 import { sampleReportUrl } from '@/domain/catalog/sampleReports'
@@ -36,18 +36,29 @@ describe('Componentes del informe', () => {
     expect(screen.getByText(esText('modernization.report.statusValue.completed'))).toBeInTheDocument()
   })
 
-  it('ReportMetadataList muestra identificador, fecha legible, duración y motor', () => {
+  it('ReportMetadataList muestra identificador, fecha legible y duración sin el motor', () => {
     render(<ReportMetadataList metadata={metadata} />)
     expect(screen.getByText('report:1')).toBeInTheDocument()
     expect(screen.getByText(/de 2026/)).toBeInTheDocument()
     expect(screen.getByText('1 min 5 s')).toBeInTheDocument()
-    expect(screen.getByText(esText('modernization.report.engine.simulated'))).toBeInTheDocument()
+    expect(screen.queryByText(esText('modernization.report.engine.simulated'))).not.toBeInTheDocument()
   })
 
-  it('el marcador se identifica como contenido de ejemplo y no genera hallazgos reales', () => {
+  it('el informe identifica su alcance de referencia', () => {
     render(<ReportContent application={application} metadata={metadata} />)
     expect(screen.getByRole('heading', { name: esText('modernization.report.placeholderTitle') })).toBeInTheDocument()
     expect(screen.getByText(esText('modernization.report.placeholderNote'))).toBeInTheDocument()
+    expect(screen.getByText(esText('modernization.report.placeholderNote'))).toHaveTextContent('no a un análisis individual del código fuente')
+  })
+
+  it.each([
+    ['es', 'no a un análisis individual del código fuente'],
+    ['en', 'not an individual analysis of the source code'],
+    ['pt-BR', 'não a uma análise individual do código-fonte'],
+  ] as const)('%s muestra el alcance del informe de referencia', (locale, explanation) => {
+    setTestLocale(locale)
+    render(<ReportContent application={application} metadata={metadata} />)
+    expect(screen.getByText(tFor(locale)('modernization.report.placeholderNote'))).toHaveTextContent(explanation)
   })
 
   it.each([

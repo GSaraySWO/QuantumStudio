@@ -15,7 +15,7 @@ export const cost: Messages['cost'] = {
   regionWithSuffix: '{name} — {suffix}',
   notice: {
     noChileRegion: 'AWS has no Region in Chile. {region} is shown as a regional alternative for Chile.',
-    illustrative: 'All prices are simulated, illustrative estimates in USD and do not correspond to official AWS prices.',
+    illustrative: 'All prices are illustrative estimates in USD and do not correspond to official AWS prices.',
   },
   usageProfileTitle: 'Assumed usage profile',
   usageProfileDescription: 'Estimates vary according to the selected services and this usage profile.',

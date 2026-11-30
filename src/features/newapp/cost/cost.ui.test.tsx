@@ -47,7 +47,7 @@ describe('RegionNotice (8.4)', () => {
     expect(screen.getByText(NO_CHILE_NOTICE)).toBeVisible()
     expect(screen.getByText(esText('cost.notice.illustrative'))).toBeVisible()
     expect(NO_CHILE_NOTICE).toBe('AWS no tiene una región en Chile. São Paulo (sa-east-1) se muestra como alternativa regional para Chile.')
-    expect(esText('cost.notice.illustrative')).toBe('Todos los precios son estimaciones simuladas e ilustrativas en USD y no corresponden a precios oficiales de AWS.')
+    expect(esText('cost.notice.illustrative')).toBe('Todos los precios son estimaciones ilustrativas en USD y no corresponden a precios oficiales de AWS.')
   })
 })
 
@@ -244,7 +244,7 @@ describe('CostComparisonSection (8.6)', () => {
     expect(text).toContain('São Paulo (sa-east-1) — alternativa regional para Chile')
     expect(text).toContain('US East N. Virginia (us-east-1)')
     expect(text).toContain('AWS no tiene una región en Chile. São Paulo (sa-east-1) se muestra como alternativa regional para Chile.')
-    expect(text).toContain('Todos los precios son estimaciones simuladas e ilustrativas en USD y no corresponden a precios oficiales de AWS.')
+    expect(text).toContain('Todos los precios son estimaciones ilustrativas en USD y no corresponden a precios oficiales de AWS.')
     expect(text).toContain(esText('cost.usageProfileTitle'))
     expect(text).toContain(esText('cost.cheaperBadge'))
   })

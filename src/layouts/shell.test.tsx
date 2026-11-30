@@ -28,12 +28,12 @@ function renderShell(width: number, route = '/') {
   return { media, router, ...render(<RouterProvider router={router} />) }
 }
 describe('AppShell (Task 4.7)', () => {
-  it('tiene una sola región main, un banner y un pie', async () => {
+  it('tiene una sola región main y un banner', async () => {
     renderShell(1280)
     await screen.findByRole('heading', { level: 1 })
     expect(screen.getAllByRole('main')).toHaveLength(1)
     expect(screen.getAllByRole('banner')).toHaveLength(1)
-    expect(screen.getAllByRole('contentinfo')).toHaveLength(1)
+    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument()
     expect(screen.getByRole('main')).toHaveAttribute('id', MAIN_CONTENT_ID)
   })
   it('el enlace de salto es el primer elemento enfocable y apunta al contenido principal', async () => {

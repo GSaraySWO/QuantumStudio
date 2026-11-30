@@ -1,4 +1,4 @@
-import { render, screen } from '@/test/render'
+import { render, screen, setTestLocale } from '@/test/render'
 import userEvent from '@testing-library/user-event'
 import { assessmentSteps } from '@/domain/steps'
 import { tFor } from '@/test/localeFixtures'
@@ -35,8 +35,18 @@ describe('SimulationScreen', () => {
     expect(
       screen.getByText(t('workflow.simulation.currentStep', { position: 3, total: 8, label: t('workflow.assessment.steps.understand-architecture.name') })),
     ).toBeInTheDocument()
-    expect(screen.getByText('Recorriendo módulos y programas de Core para el análisis de código…')).toBeInTheDocument()
+    expect(screen.getByText('Proceso para Core: código fuente…')).toBeInTheDocument()
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '30')
+  })
+
+  it.each(['es', 'en', 'pt-BR'] as const)('%s mantiene nombres accesibles para el progreso', (locale) => {
+    setTestLocale(locale)
+    matchMediaMock(1280)
+    const { container } = render(<SimulationScreen state={stateWith(['in-progress'])} stepKind="assessment" {...handlers()} />)
+    const translate = tFor(locale)
+    expect(screen.getByRole('progressbar', { name: translate('workflow.simulation.progressBar') })).toHaveAttribute('aria-valuenow', '30')
+    expect(screen.getByRole('list', { name: translate('workflow.simulation.stepList') })).toBeVisible()
+    expect(container.textContent).not.toMatch(/simulaci[oó]n|simulaç[aã]o|simulation|mock|demostraci[oó]n|demonstraç[aã]o|demonstration/i)
   })
 
   it('en el paso en curso llama a scrollIntoView para mantenerlo visible', () => {

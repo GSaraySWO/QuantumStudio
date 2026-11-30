@@ -6,12 +6,12 @@ export const scenarios = {
   selector: {
     title: 'Quantum Studio',
     subtitle: 'Modernice sistemas heredados. Construya la próxima generación de aplicaciones.',
-    eyebrow: 'Demostración asistida por IA',
+    eyebrow: 'Herramientas para aplicaciones',
   },
   modernization: {
     title: 'Quantum App Modernization',
     navLabel: 'Modernización',
-    description: 'Evalúe un sistema heredado y obtenga un informe simulado con recomendaciones de modernización.',
+    description: 'Seleccione un sistema heredado y consulte un informe de referencia para su tecnología.',
     action: 'Iniciar modernización',
     badges: { assessment: 'Evaluación', aws: 'AWS' },
   },

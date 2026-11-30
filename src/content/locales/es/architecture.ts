@@ -5,7 +5,7 @@
 export const architecture = {
   title: 'Arquitectura AWS propuesta',
   description: 'Servicios de AWS y relaciones que sostendrían la aplicación generada.',
-  disclaimer: 'Propuesta generada por una simulación. No es un diseño validado.',
+  disclaimer: 'Esta propuesta no es un diseño validado.',
   usersName: 'Usuarios',
   usersLabel: 'Usuarios',
   layers: {

@@ -36,10 +36,10 @@ describe('LiveAnnouncerProvider con descriptores', () => {
   it('resuelve el descriptor en el idioma activo al enviarlo', () => {
     const api = setup()
     act(() => api.announce?.({ key: 'workflow.simulation.completedAnnouncement' }))
-    expect(region('status')).toBe('Simulación completada.')
+    expect(region('status')).toBe('Proceso completado.')
     act(() => api.setLocale?.('en'))
     // El anuncio ya enviado no se reenvía ni se traduce de nuevo.
-    expect(region('status')).toBe('Simulación completada.')
+    expect(region('status')).toBe('Proceso completado.')
     act(() => api.announce?.({ key: 'workflow.simulation.failedAnnouncement', params: { message: { key: 'errors.service.NETWORK' } } }, 'assertive'))
     expect(region('alert')).toContain('[en]')
     expect(region('alert')).toContain('[en] No se pudo completar')

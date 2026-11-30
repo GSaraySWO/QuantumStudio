@@ -67,7 +67,7 @@ export const newapp: Messages['newapp'] = {
     invalidSummary: 'Revise os campos destacados antes de continuar.',
   },
   generation: {
-    description: 'Gerando {name} com o mecanismo de geração simulado.',
+    description: 'Preparando o resultado para {name}.',
     descriptionTemplate: 'Gerando a aplicação a partir do modelo selecionado.',
     completedDescription: 'A geração terminou. Continue para ver o resultado.',
     back: 'Voltar à origem',
@@ -75,7 +75,7 @@ export const newapp: Messages['newapp'] = {
   result: {
     restart: 'Recomeçar',
     appTitle: 'Aplicação gerada',
-    appDescription: 'Aplicação simulada com dados sintéticos, pronta para abrir em uma nova guia.',
+    appDescription: 'Arquivo HTML com dados incluídos, pronto para abrir em uma nova guia.',
     appLoading: 'Gerando a aplicação…',
     appErrorTitle: 'Não foi possível gerar a aplicação',
     source: { template: 'Modelo', custom: 'Aplicação personalizada' },

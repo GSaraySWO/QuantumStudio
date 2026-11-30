@@ -5,6 +5,7 @@
 import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ROUTES } from '@/app/routes'
+import { DEFAULT_COMPLETION_REDIRECT_MS } from '@/hooks/useSimulationRunner'
 import { matchMediaMock } from '@/test/matchMedia'
 import { renderApp } from '@/test/renderWithRouter'
 import { tFor } from '@/test/localeFixtures'
@@ -114,7 +115,7 @@ describe('conservación del estado al cambiar de idioma (tarea 26.4)', () => {
       const table = await screen.findByRole('table')
       await user.click(within(table).getAllByRole('radio')[0]!)
       await user.click(screen.getByRole('button', { name: 'Iniciar evaluación' }))
-      await screen.findByRole('list', { name: 'Pasos de la simulación' })
+      await screen.findByRole('list', { name: 'Pasos del proceso' })
       await user.click(within(screen.getByRole('banner')).getByRole('link', { name: 'Inicio' }))
       const dialog = await screen.findByRole('alertdialog')
       expect(dialog).toHaveTextContent(tFor('es')('workflow.leave.title'))
@@ -136,7 +137,9 @@ describe('conservación del estado al cambiar de idioma (tarea 26.4)', () => {
       const group = await screen.findByRole('radiogroup', { name: 'Plantillas de aplicación' })
       await user.click(within(group).getAllByRole('radio')[0]!)
       await user.click(screen.getByRole('button', { name: 'Generar aplicación' }))
+      await waitFor(() => expect(spy).toHaveBeenCalledTimes(1))
       await act(() => vi.advanceTimersByTimeAsync(60_000))
+      await act(() => vi.advanceTimersByTimeAsync(DEFAULT_COMPLETION_REDIRECT_MS))
       await waitFor(() => expect(router.state.location.pathname).toBe(ROUTES.newApp.result))
       expect(spy).toHaveBeenCalledTimes(1)
       const locales: Locale[] = ['en', 'pt-BR', 'es', 'en', 'pt-BR', 'es', 'en', 'pt-BR', 'es', 'en']

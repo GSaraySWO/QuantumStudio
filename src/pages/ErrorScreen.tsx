@@ -3,10 +3,9 @@ import { TriangleAlert } from 'lucide-react'
 import { ROUTES } from '@/app/routes'
 import { buttonVariants } from '@/components/ui/button'
 import { useT } from '@/hooks/useT'
-import { Footer } from '@/layouts/Footer'
 import { Header } from '@/layouts/Header'
 
-/** `errorElement` del router (Req 17.4). Incluye encabezado y pie para no dejar al usuario sin navegación. */
+/** `errorElement` del router (Req 17.4). Incluye encabezado para no dejar al usuario sin navegación. */
 export default function ErrorScreen() {
   const t = useT()
   return (
@@ -24,7 +23,6 @@ export default function ErrorScreen() {
           </Link>
         </div>
       </main>
-      <Footer />
     </div>
   )
 }

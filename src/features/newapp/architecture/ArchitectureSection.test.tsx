@@ -65,10 +65,10 @@ describe('ArchitectureSection (7.7)', () => {
     expect(listItems).toHaveLength(architecture.connections.length)
   })
 
-  it('muestra el aviso de propuesta simulada, no de diseño validado', () => {
+  it('indica que la propuesta no es un diseño validado', () => {
     matchMediaMock(1280)
     render(<ArchitectureSection architecture={crm()} />)
-    expect(screen.getByRole('note')).toHaveTextContent('Propuesta generada por una simulación. No es un diseño validado.')
+    expect(screen.getByRole('note')).toHaveTextContent('Esta propuesta no es un diseño validado.')
   })
 
   it('explica por qué se incluyeron los servicios condicionales', () => {

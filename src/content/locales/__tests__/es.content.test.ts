@@ -58,7 +58,7 @@ describe('diccionario es', () => {
   it('usa los avisos obligatorios con el texto exacto (design 12.3)', () => {
     expect(NO_CHILE).toBe('AWS no tiene una región en Chile. São Paulo (sa-east-1) se muestra como alternativa regional para Chile.')
     expect(t('cost.notice.illustrative')).toBe(
-      'Todos los precios son estimaciones simuladas e ilustrativas en USD y no corresponden a precios oficiales de AWS.',
+      'Todos los precios son estimaciones ilustrativas en USD y no corresponden a precios oficiales de AWS.',
     )
   })
 
