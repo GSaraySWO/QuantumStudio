@@ -76,8 +76,8 @@ function Generation({ source }: { source: ApplicationSource }) {
 export default function GenerationPage() {
   const { source } = useNewAppState()
   return (
-    <WorkflowGuard allowed={source !== null} redirectTo={ROUTES.newApp.source} reason="workflow.redirect.noSource">
-      {source ? <Generation source={source} /> : null}
+    <WorkflowGuard allowed={source?.kind === 'template'} redirectTo={ROUTES.newApp.source} reason="workflow.redirect.noSource">
+      {source?.kind === 'template' ? <Generation source={source} /> : null}
     </WorkflowGuard>
   )
 }

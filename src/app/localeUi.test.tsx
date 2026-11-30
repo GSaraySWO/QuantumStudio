@@ -149,18 +149,16 @@ describe('catálogo de modernización (tarea 24.4)', () => {
   })
 })
 
-describe('origen y formulario de nueva aplicación (tarea 24.6)', () => {
-  it('los valores escritos no cambian al cambiar de idioma y las etiquetas sí', async () => {
+describe('origen de nueva aplicación (tarea 24.6)', () => {
+  it('el aviso de próxima disponibilidad cambia de idioma sin habilitar la generación', async () => {
     matchMediaMock(1280)
     const user = userEvent.setup()
     const { switchLocale } = renderApp(ROUTES.newApp.source, { catalogs: pseudoCatalogs() })
     await user.click(await screen.findByRole('tab', { name: es('newapp.source.customTab') }))
-    const name = screen.getByLabelText(new RegExp(`^${es('newapp.form.name')}`))
-    // En user-event, {{ escribe una llave literal.
-    await user.type(name, 'Mi app {{name} <b>')
+    expect(screen.getByText(es('newapp.source.customComingSoonDescription'))).toBeInTheDocument()
     switchLocale('pt-BR')
-    const translated = screen.getByLabelText(new RegExp(`^\\[pt\\] ${es('newapp.form.name')}`))
-    expect(translated).toHaveValue('Mi app {name} <b>')
-    expect(translated).toBe(name)
+    expect(screen.getByText(`[pt] ${es('newapp.source.customComingSoonDescription')}`)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: `[pt] ${es('newapp.source.generate')}` })).toBeDisabled()
+    expect(screen.queryByRole('form')).not.toBeInTheDocument()
   })
 })

@@ -58,7 +58,7 @@ describe('newAppReducer', () => {
       type: 'UPDATE_DRAFT',
       draft: { name: 'Mi app', description: 'Una descripción suficientemente larga', domain: 'finance', objectives: ['Objetivo uno'], features: ['Función uno'], userTypes: ['Analista'] },
     })
-    expect(selectCanStartGeneration(s)).toBe(true)
+    expect(selectCanStartGeneration(s)).toBe(false)
   })
 
   it('RESET restaura el estado inicial', () => {

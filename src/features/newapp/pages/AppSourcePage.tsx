@@ -10,17 +10,14 @@ import { useWorkflowNavigation } from '@/hooks/useWorkflowNavigation'
 import { readRedirectReason } from '@/layouts/WorkflowGuard'
 import { WorkflowLayout } from '@/layouts/WorkflowLayout'
 import { selectCanStartGeneration, useNewAppDispatch, useNewAppState } from '@/state'
-import { CustomRequirementsForm } from '../components/CustomRequirementsForm'
 import { SourceSwitch } from '../components/SourceSwitch'
 import { TemplateGrid } from '../components/TemplateGrid'
-import { useCustomRequirementsForm } from '../hooks/useCustomRequirementsForm'
 
 /** New App-0: elección entre plantilla y requisitos personalizados (Req 7, 8). */
 export default function AppSourcePage() {
   const t = useT()
   const state = useNewAppState()
   const dispatch = useNewAppDispatch()
-  const form = useCustomRequirementsForm()
   const navigate = useNavigate()
   const location = useLocation()
   const { returnToSelector } = useWorkflowNavigation('new-app')
@@ -28,23 +25,12 @@ export default function AppSourcePage() {
   const canStart = selectCanStartGeneration(state)
 
   const generate = () => {
-    if (navigating.current) return
-    if (state.mode === 'template') {
-      if (!state.selectedTemplateId) return
-      navigating.current = true
-      dispatch({ type: 'CONFIRM_SOURCE', source: { kind: 'template', templateId: state.selectedTemplateId } })
-    } else {
-      // Con requisitos inválidos, `submit` muestra todos los errores y mueve el foco al primer campo inválido (Req 8.12).
-      const requirements = form.submit()
-      if (!requirements) return
-      navigating.current = true
-      dispatch({ type: 'CONFIRM_SOURCE', source: { kind: 'custom', requirements } })
-    }
+    if (navigating.current || state.mode !== 'template' || !state.selectedTemplateId) return
+    navigating.current = true
+    dispatch({ type: 'CONFIRM_SOURCE', source: { kind: 'template', templateId: state.selectedTemplateId } })
     void navigate(ROUTES.newApp.generation)
   }
 
-  // En modo personalizado el botón sigue enfocable aunque el formulario sea inválido, para poder intentar enviar.
-  const softDisabled = state.mode === 'custom' && !canStart
   return (
     <WorkflowLayout
       currentStep={0}
@@ -58,9 +44,9 @@ export default function AppSourcePage() {
         onModeChange={(mode) => dispatch({ type: 'SET_MODE', mode })}
         templates={<TemplateGrid selectedId={state.selectedTemplateId} onSelect={(templateId) => dispatch({ type: 'SELECT_TEMPLATE', templateId })} />}
         custom={
-          <div className="space-y-4">
-            <p className="text-sm text-muted-foreground">{t('newapp.source.customIntro')}</p>
-            <CustomRequirementsForm form={form} onSubmit={generate} />
+          <div className="space-y-2 rounded-xl border bg-card p-6">
+            <h2 className="text-lg font-semibold">{t('newapp.source.customComingSoon')}</h2>
+            <p className="text-sm text-muted-foreground">{t('newapp.source.customComingSoonDescription')}</p>
           </div>
         }
       />
@@ -70,8 +56,7 @@ export default function AppSourcePage() {
           size="lg"
           variant="ai"
           className="w-full sm:w-auto"
-          disabled={state.mode === 'template' && !canStart}
-          aria-disabled={softDisabled ? true : undefined}
+          disabled={!canStart}
           onClick={generate}
         >
           <Sparkles aria-hidden="true" />

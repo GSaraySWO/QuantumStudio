@@ -134,8 +134,10 @@ export interface GeneratedApplication {
   description: string
   /** Al menos 3 nombres de vista. */
   viewNames: string[]
-  /** Documento HTML autocontenido, se conserva en el estado. */
+  /** Documento del demo verificado o HTML generado internamente; se conserva en el estado. */
   html: string
+  /** URL del demo estático verificado, cuando la fuente es una plantilla. */
+  demoUrl?: string
   /** Slug del nombre más ".html". */
   filename: string
   sizeBytes: number

@@ -38,11 +38,12 @@ export interface GenerationJobApi {
   ): Promise<GenerationResult>
 }
 
-/** Mock service 5 de Req 15.1: generación del HTML. Determinista para un mismo origen. */
+/** Mock service 5: carga del demo estático de la plantilla o generación interna de HTML personalizado. */
 export interface HtmlGenerationApi {
   /**
    * @throws ServiceError `VALIDATION` si el origen no es válido; `NOT_FOUND` si la plantilla no
-   * existe; `SIMULATED_FAILURE`, `NETWORK` o `TIMEOUT` (reintentables); `ABORTED` si se cancela;
+   * existe; los errores al cargar el demo (incluido `NOT_FOUND`) admiten reintento.
+   * `SIMULATED_FAILURE`, `NETWORK` o `TIMEOUT` (reintentables); `ABORTED` si se cancela;
    * `UNKNOWN` en otro caso.
    */
   generateApplication(

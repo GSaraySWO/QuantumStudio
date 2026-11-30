@@ -3,6 +3,9 @@ import { cleanup, configure } from '@testing-library/react'
 import * as axeMatchers from 'vitest-axe/matchers'
 import { afterEach, expect, vi } from 'vitest'
 import { setMissingTranslationHandler } from '@/i18n/missing'
+import { templateDemoFetch } from './templateDemoFetch'
+
+globalThis.fetch = templateDemoFetch
 
 expect.extend(axeMatchers)
 // Un texto faltante es un defecto: en las pruebas se lanza en lugar de usar el respaldo (design 19.6).

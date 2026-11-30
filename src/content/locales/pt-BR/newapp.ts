@@ -3,10 +3,12 @@ import type { Messages } from '@/i18n/messages'
 /** Dicionário pt-BR (newapp). */
 export const newapp: Messages['newapp'] = {
   source: {
-    description: 'Parta de um dos oito modelos ou defina os requisitos da sua própria aplicação.',
+    description: 'Parta de um dos oito modelos. Aplicações personalizadas estarão disponíveis em breve.',
     tabsLabel: 'Origem da aplicação',
     templatesTab: 'Modelos',
     customTab: 'Aplicação personalizada',
+    customComingSoon: 'Em breve',
+    customComingSoonDescription: 'A criação de aplicações personalizadas será habilitada em breve. Enquanto isso, escolha um modelo para continuar.',
     generate: 'Gerar aplicação',
     templatesLabel: 'Modelos de aplicação',
     templatesLoading: 'Carregando os modelos…',
@@ -75,9 +77,9 @@ export const newapp: Messages['newapp'] = {
   result: {
     restart: 'Recomeçar',
     appTitle: 'Aplicação gerada',
-    appDescription: 'Arquivo HTML com dados incluídos, pronto para abrir em uma nova guia.',
-    appLoading: 'Gerando a aplicação…',
-    appErrorTitle: 'Não foi possível gerar a aplicação',
+    appDescription: 'Explore o demo do modelo aqui ou abra-o em uma nova guia.',
+    appLoading: 'Carregando o demo da aplicação…',
+    appErrorTitle: 'Não foi possível carregar o demo da aplicação',
     source: { template: 'Modelo', custom: 'Aplicação personalizada' },
     sourceLine: { template: 'Modelo: {name}', custom: 'Aplicação personalizada: {name}' },
     views: 'Visualizações incluídas',
@@ -91,6 +93,6 @@ export const newapp: Messages['newapp'] = {
     previewShow: 'Mostrar pré-visualização',
     previewHide: 'Ocultar pré-visualização',
     previewTitle: 'Pré-visualização de {name}',
-    previewHint: 'A pré-visualização é executada isolada do restante do Quantum Studio.',
+    previewHint: 'O demo de referência é exibido em seu idioma original.',
   },
 }

@@ -1,6 +1,5 @@
 /** Selectores puros del estado de los flujos (design 4.4). */
 import { filterLegacyApplications, type SearchTextOf } from '@/domain/catalog/filterLegacyApplications'
-import { validateCustomRequirements } from '@/domain/validation'
 import type { ApplicationTemplate, DisplayText, LegacyApplication, ModernizationState, NewAppState, SimulationState } from '@/types'
 
 export const selectCanStartAssessment = (state: ModernizationState): boolean => state.selectedApplication !== null
@@ -19,7 +18,7 @@ export function selectIsSelectedHidden(apps: readonly LegacyApplication[], state
 }
 
 export function selectCanStartGeneration(state: NewAppState): boolean {
-  return state.mode === 'template' ? state.selectedTemplateId !== null : validateCustomRequirements(state.customDraft).valid
+  return state.mode === 'template' && state.selectedTemplateId !== null
 }
 
 /** Nombre visible de la fuente activa: referencia al de la plantilla elegida o el nombre escrito de la aplicación personalizada. */

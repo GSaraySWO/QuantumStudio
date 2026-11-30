@@ -1,10 +1,12 @@
 /** Diccionario es (newapp): origen, plantillas, formulario, dominios de negocio, generación y resultado (Req 7 a 10). */
 export const newapp = {
   source: {
-    description: 'Parta de una de las ocho plantillas o defina los requisitos de su propia aplicación.',
+    description: 'Parta de una de las ocho plantillas. Las aplicaciones personalizadas estarán disponibles próximamente.',
     tabsLabel: 'Origen de la aplicación',
     templatesTab: 'Plantillas',
     customTab: 'Aplicación personalizada',
+    customComingSoon: 'Próximamente',
+    customComingSoonDescription: 'La creación de aplicaciones personalizadas se habilitará próximamente. Mientras tanto, elija una plantilla para continuar.',
     generate: 'Generar aplicación',
     templatesLabel: 'Plantillas de aplicación',
     templatesLoading: 'Cargando las plantillas…',
@@ -73,9 +75,9 @@ export const newapp = {
   result: {
     restart: 'Reiniciar',
     appTitle: 'Aplicación generada',
-    appDescription: 'Archivo HTML con datos incluidos, listo para abrir en una pestaña nueva.',
-    appLoading: 'Generando la aplicación…',
-    appErrorTitle: 'No se pudo generar la aplicación',
+    appDescription: 'Explore el demo de la plantilla aquí o ábralo en una pestaña nueva.',
+    appLoading: 'Cargando el demo de la aplicación…',
+    appErrorTitle: 'No se pudo cargar el demo de la aplicación',
     source: { template: 'Plantilla', custom: 'Aplicación personalizada' },
     sourceLine: { template: 'Plantilla: {name}', custom: 'Aplicación personalizada: {name}' },
     views: 'Vistas incluidas',
@@ -89,6 +91,6 @@ export const newapp = {
     previewShow: 'Mostrar vista previa',
     previewHide: 'Ocultar vista previa',
     previewTitle: 'Vista previa de {name}',
-    previewHint: 'La vista previa se ejecuta aislada del resto de Quantum Studio.',
+    previewHint: 'El demo de referencia se muestra en su idioma original.',
   },
 } as const

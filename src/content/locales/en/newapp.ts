@@ -3,10 +3,12 @@ import type { Messages } from '@/i18n/messages'
 /** English dictionary (newapp). */
 export const newapp: Messages['newapp'] = {
   source: {
-    description: 'Start from one of the eight templates or define the requirements of your own application.',
+    description: 'Start from one of the eight templates. Custom applications are coming soon.',
     tabsLabel: 'Application source',
     templatesTab: 'Templates',
     customTab: 'Custom application',
+    customComingSoon: 'Coming soon',
+    customComingSoonDescription: 'Custom application creation is coming soon. In the meantime, choose a template to continue.',
     generate: 'Generate application',
     templatesLabel: 'Application templates',
     templatesLoading: 'Loading the templates…',
@@ -75,9 +77,9 @@ export const newapp: Messages['newapp'] = {
   result: {
     restart: 'Start over',
     appTitle: 'Generated application',
-    appDescription: 'An HTML file with included data, ready to open in a new tab.',
-    appLoading: 'Generating the application…',
-    appErrorTitle: 'The application could not be generated',
+    appDescription: 'Explore the template demo here or open it in a new tab.',
+    appLoading: 'Loading the application demo…',
+    appErrorTitle: 'The application demo could not be loaded',
     source: { template: 'Template', custom: 'Custom application' },
     sourceLine: { template: 'Template: {name}', custom: 'Custom application: {name}' },
     views: 'Included views',
@@ -91,6 +93,6 @@ export const newapp: Messages['newapp'] = {
     previewShow: 'Show preview',
     previewHide: 'Hide preview',
     previewTitle: 'Preview of {name}',
-    previewHint: 'The preview runs isolated from the rest of Quantum Studio.',
+    previewHint: 'The reference demo is shown in its original language.',
   },
 }

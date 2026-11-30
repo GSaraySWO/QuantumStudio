@@ -70,26 +70,20 @@ describe('conservación del estado al cambiar de idioma (tarea 26.4)', () => {
     }
   })
 
-  it('formulario: valores, errores visibles y foco se conservan; el nombre en español no se traduce (caso límite 19)', async () => {
+  it('personalizados: conserva la pestaña y traduce Próximamente sin habilitar generación', async () => {
     matchMediaMock(1280)
     const user = userEvent.setup()
     renderApp(ROUTES.newApp.source)
     await user.click(await screen.findByRole('tab', { name: 'Aplicación personalizada' }))
-    const name = screen.getByLabelText(/^Nombre de la aplicación/)
-    await user.type(name, 'Gestión de Turnos')
-    const description = screen.getByLabelText(/^Descripción del negocio/)
-    await user.type(description, 'corta')
-    await user.tab()
-    expect(screen.getByText(tFor('es')('errors.validation.tooShort', { min: 20 }))).toBeInTheDocument()
-    await choose(user, 'en')
-    expect(screen.getByLabelText(/^Application name/)).toHaveValue('Gestión de Turnos')
-    expect(screen.getByLabelText(/^Business description/)).toHaveValue('corta')
-    expect(screen.getByText(tFor('en')('errors.validation.tooShort', { min: 20 }))).toBeInTheDocument()
-    expect(screen.getByLabelText(/^Business description/)).toHaveAttribute('aria-invalid', 'true')
-    await choose(user, 'pt-BR')
-    expect(screen.getByLabelText(/^Nome da aplicação/)).toHaveValue('Gestión de Turnos')
-    expect(screen.getByText(tFor('pt-BR')('errors.validation.tooShort', { min: 20 }))).toBeInTheDocument()
-    expect(selector()).toHaveFocus()
+    for (const locale of ['en', 'pt-BR', 'es'] as const) {
+      await choose(user, locale)
+      const t = tFor(locale)
+      expect(screen.getByRole('tab', { name: t('newapp.source.customTab') })).toHaveAttribute('aria-selected', 'true')
+      expect(screen.getByText(t('newapp.source.customComingSoonDescription'))).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: t('newapp.source.generate') })).toBeDisabled()
+      expect(screen.queryByRole('form')).not.toBeInTheDocument()
+      expect(selector()).toHaveFocus()
+    }
   })
 
   it('el modo de origen y la plantilla elegida se conservan', async () => {

@@ -107,16 +107,17 @@ test('la regla de 100 ms: buscar y cambiar de pestaña responden de inmediato', 
   }
   expect(median(tabSamples)).toBeLessThan(100)
 })
-test('en horizontal y con zoom del 200 % (ancho efectivo de 320 px) el formulario sigue usable', async ({ page }) => {
+test('en horizontal y con zoom del 200 % (ancho efectivo de 320 px) el aviso de personalizados sigue visible', async ({ page }) => {
   await page.setViewportSize({ width: 640, height: 320 })
   await page.goto('/nueva-app/origen')
   await page.getByRole('tab', { name: 'Aplicación personalizada' }).click()
   await page.evaluate(() => {
     document.documentElement.style.zoom = '2'
   })
-  await expect(page.getByLabel(/^Nombre de la aplicación/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Próximamente', exact: true })).toBeVisible()
   await expectNoHorizontalOverflow(page)
   await expect(page.getByRole('button', { name: 'Generar aplicación' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Generar aplicación' })).toBeDisabled()
 })
 
 test('las tarjetas del selector se apilan en móvil y quedan lado a lado en escritorio', async ({ page }) => {

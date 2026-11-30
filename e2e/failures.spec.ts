@@ -31,11 +31,33 @@ test('?fallo=html falla la sección de la aplicación y las demás siguen visibl
   await page.getByRole('link', { name: /Iniciar desarrollo/ }).click()
   await page.getByRole('radiogroup', { name: 'Plantillas de aplicación' }).getByRole('radio').first().check()
   await page.getByRole('button', { name: 'Generar aplicación' }).click()
-  await expect(page.getByText('No se pudo generar la aplicación')).toBeVisible({ timeout: 25_000 })
+  await expect(page.getByText('No se pudo cargar el demo de la aplicación')).toBeVisible({ timeout: 25_000 })
   await expect(page.getByRole('heading', { level: 2, name: 'Arquitectura AWS propuesta' })).toBeVisible()
-  await expect(page.getByText('Más económica').first()).toBeVisible()
+  await expect(page.getByText('Resumen de costos mensuales')).toBeVisible()
   await page.getByRole('button', { name: 'Reintentar' }).click()
-  await expect(page.getByRole('button', { name: 'Abrir aplicación' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Abrir aplicación' })).toBeVisible()
+})
+
+test('un fallback SPA no se presenta como demo estático y permite reintentar', async ({ page }) => {
+  let first = true
+  await page.route('**/qsd/01_crm_comercial.html', async (route) => {
+    if (first) {
+      first = false
+      await route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><body><div id="root"></div></body></html>' })
+    } else {
+      await route.continue()
+    }
+  })
+  await page.goto(`/nueva-app/origen?${FAST}`)
+  await page.getByRole('radiogroup', { name: 'Plantillas de aplicación' }).getByRole('radio').first().check()
+  await page.getByRole('button', { name: 'Generar aplicación' }).click()
+  await expect(page.getByText('No se pudo cargar el demo de la aplicación')).toBeVisible({ timeout: 25_000 })
+  await expect(page.locator('iframe')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Abrir aplicación' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 2, name: 'Comparación de costos por región' })).toBeVisible()
+  await page.getByRole('button', { name: 'Reintentar' }).click()
+  await expect(page.locator('iframe')).toHaveAttribute('src', '/qsd/01_crm_comercial.html')
+  await expect(page.frameLocator('iframe').locator('body[data-app="Nexo CRM"]')).toBeVisible()
 })
 
 test('?fallo=arquitectura y ?fallo=catalogo muestran error con reintento', async ({ page }) => {

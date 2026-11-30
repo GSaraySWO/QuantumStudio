@@ -48,15 +48,15 @@ describe('Accesibilidad de las pantallas', () => {
     expect(await axe(container)).toHaveNoViolations()
   }, 30000)
 
-  it('origen: plantillas y formulario personalizado con errores', async () => {
+  it('origen: plantillas y aviso de personalizados', async () => {
     const user = userEvent.setup()
     const { container } = renderApp('/nueva-app/origen', { services: fastServices() })
     const group = await screen.findByRole('radiogroup', { name: esText('newapp.source.templatesLabel') })
     await user.click(within(group).getAllByRole('radio')[0]!)
     expect(await axe(container)).toHaveNoViolations()
     await user.click(screen.getByRole('tab', { name: esText('newapp.source.customTab') }))
-    await user.click(screen.getByRole('button', { name: esText('newapp.source.generate') }))
-    await screen.findAllByText(esText('errors.validation.required'))
+    expect(screen.getByRole('button', { name: esText('newapp.source.generate') })).toBeDisabled()
+    expect(screen.getByText(esText('newapp.source.customComingSoonDescription'))).toBeInTheDocument()
     expect(await axe(container)).toHaveNoViolations()
   }, 30000)
 
@@ -70,7 +70,7 @@ describe('Accesibilidad de las pantallas', () => {
     expect(await axe(container)).toHaveNoViolations()
     await screen.findByRole('heading', { level: 1, name: esText('shell.routeTitles.newAppResult') }, { timeout: 10000 })
     await screen.findByText(esText('cost.summaryTitle'), {}, { timeout: 10000 })
-    await user.click(await screen.findByRole('button', { name: esText('newapp.result.previewShow') }))
+    await screen.findByTitle(esText('a11y.preview.title', { name: 'Tablero de Ventas' }))
     // jsdom no permite que axe entre al iframe de la vista previa; su contenido tiene su propia prueba.
     expect(await axe(container, { iframes: false })).toHaveNoViolations()
   }, 40000)

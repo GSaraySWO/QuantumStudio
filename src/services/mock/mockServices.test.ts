@@ -232,11 +232,12 @@ describe('mockApplicationGenerationService (9.5)', () => {
       expect(app.sizeBytes).toBe(new TextEncoder().encode(app.html).length)
       expect(app.id).toBe(`app:${app.sourceKey}`)
       expect(app.generatorVersion).toBeTruthy()
-      expect(app.html).toMatch(/Content-Security-Policy" content="default-src (?:'|&#39;|&#x27;)none/)
+      if (source.kind === 'custom') expect(app.html).toMatch(/Content-Security-Policy" content="default-src (?:'|&#39;|&#x27;)none/)
+      else expect(app.demoUrl).toMatch(/^\/qsd\/\d{2}_[a-z_]+\.html$/)
       expect(app.html).not.toMatch(/<script[^>]+src=|https?:\/\/|<link[^>]/i)
     })
 
-    it('plantilla: usa el blueprint de la plantilla y el nombre del catálogo', async () => {
+    it('plantilla: usa el demo estático y el nombre del catálogo', async () => {
       for (const t of applicationTemplates) {
         const app = expectOk(await settle(make().applicationGeneration.generateApplication(template(t.id)), 100))
         expect(app.name).toBe(tFor('es')(t.nameKey))

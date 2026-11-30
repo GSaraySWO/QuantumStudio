@@ -1,13 +1,11 @@
-import { ExternalLink, TriangleAlert } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import { ListSkeleton } from '@/components/common/Skeletons'
 import { StatePanel } from '@/components/common/StatePanel'
 import { Section } from '@/components/layout/Section'
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { useFormatters } from '@/hooks/useFormatters'
 import { useT } from '@/hooks/useT'
 import type { GeneratedApplication, ServiceError } from '@/types'
-import { useGeneratedAppLauncher } from '../hooks/useGeneratedAppLauncher'
 import { AppPreview } from './AppPreview'
 
 interface GeneratedAppPanelProps {
@@ -20,7 +18,6 @@ interface GeneratedAppPanelProps {
 function AppDetails({ app }: { app: GeneratedApplication }) {
   const t = useT()
   const formatters = useFormatters()
-  const launcher = useGeneratedAppLauncher(app)
   const kilobytes = formatters.number(Math.round(app.sizeBytes / 102.4) / 10, { minFraction: 1, maxFraction: 1 })
   return (
     <div className="space-y-4 rounded-xl border bg-card p-4 shadow-card md:p-6">
@@ -39,28 +36,13 @@ function AppDetails({ app }: { app: GeneratedApplication }) {
         </ul>
       </section>
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Button type="button" variant="ai" onClick={launcher.open} aria-disabled={launcher.locked ? true : undefined}>
-          <ExternalLink aria-hidden="true" />
-          {t('newapp.result.open')}
+        <Button asChild variant="outline">
+          <a href={app.demoUrl} target="_blank" rel="noopener noreferrer">
+            <ExternalLink aria-hidden="true" />
+            {t('newapp.result.open')}
+          </a>
         </Button>
       </div>
-      {launcher.status === 'blocked' ? (
-        <Alert variant="destructive" role="alert">
-          <TriangleAlert className="size-4" aria-hidden="true" />
-          <AlertTitle>{t('newapp.result.blockedTitle')}</AlertTitle>
-          <AlertDescription>{t('newapp.result.blockedDescription')}</AlertDescription>
-        </Alert>
-      ) : null}
-      {launcher.status === 'error' ? (
-        <Alert variant="destructive" role="alert">
-          <TriangleAlert className="size-4" aria-hidden="true" />
-          <AlertTitle>{t('newapp.result.openErrorTitle')}</AlertTitle>
-          <AlertDescription>{t('newapp.result.openErrorDescription')}</AlertDescription>
-        </Alert>
-      ) : null}
-      {launcher.status === 'opened' ? (
-        <p role="status" className="text-sm text-muted-foreground">{t('newapp.result.openedNotice')}</p>
-      ) : null}
       <AppPreview app={app} />
     </div>
   )
@@ -79,6 +61,8 @@ export function GeneratedAppPanel({ app, loading, error, onRetry }: GeneratedApp
         onRetry={error.retryable ? onRetry : undefined}
       />
     )
+  } else if (!loading && app && !app.demoUrl) {
+    body = <StatePanel kind="error" title={t('newapp.result.appErrorTitle')} description={t.error({ code: 'NOT_FOUND' })} onRetry={onRetry} />
   } else if (loading || !app) {
     body = <ListSkeleton label={t('newapp.result.appLoading')} rows={3} />
   } else {

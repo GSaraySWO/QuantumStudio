@@ -55,7 +55,7 @@ export default function ResultPage() {
   const { source, generation } = useNewAppState()
   return (
     <WorkflowGuard
-      allowed={source !== null && generation.status === 'completed'}
+      allowed={source?.kind === 'template' && generation.status === 'completed'}
       redirectTo={ROUTES.newApp.source}
       reason="workflow.redirect.noGeneration"
     >

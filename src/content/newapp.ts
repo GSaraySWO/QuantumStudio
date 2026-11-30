@@ -1,10 +1,12 @@
 /** Textos del flujo de nueva aplicación (Req 7 a 12). */
 export const newAppCopy = {
   source: {
-    description: 'Parta de una de las ocho plantillas o defina los requisitos de su propia aplicación.',
+    description: 'Parta de una de las ocho plantillas. Las aplicaciones personalizadas estarán disponibles próximamente.',
     tabsLabel: 'Origen de la aplicación',
     templatesTab: 'Plantillas',
     customTab: 'Aplicación personalizada',
+    customComingSoon: 'Próximamente',
+    customComingSoonDescription: 'La creación de aplicaciones personalizadas se habilitará próximamente. Mientras tanto, elija una plantilla para continuar.',
     generate: 'Generar aplicación',
     templatesLabel: 'Plantillas de aplicación',
     templatesLoading: 'Cargando las plantillas…',
@@ -46,9 +48,9 @@ export const newAppCopy = {
   result: {
     restart: 'Reiniciar',
     appTitle: 'Aplicación generada',
-    appDescription: 'Aplicación simulada con datos sintéticos, lista para abrir en una pestaña nueva.',
-    appLoading: 'Generando la aplicación…',
-    appErrorTitle: 'No se pudo generar la aplicación',
+    appDescription: 'Explore el demo de la plantilla aquí o ábralo en una pestaña nueva.',
+    appLoading: 'Cargando el demo de la aplicación…',
+    appErrorTitle: 'No se pudo cargar el demo de la aplicación',
     source: (kind: 'template' | 'custom') => (kind === 'template' ? 'Plantilla' : 'Aplicación personalizada'),
     sourceLine: (kind: 'template' | 'custom', name: string) => (kind === 'template' ? `Plantilla: ${name}` : `Aplicación personalizada: ${name}`),
     views: 'Vistas incluidas',
@@ -62,7 +64,7 @@ export const newAppCopy = {
     previewShow: 'Mostrar vista previa',
     previewHide: 'Ocultar vista previa',
     previewTitle: (name: string) => `Vista previa de ${name}`,
-    previewHint: 'La vista previa se ejecuta aislada del resto de Quantum Studio.',
+    previewHint: 'El demo de referencia se muestra en su idioma original.',
   },
 } as const
 

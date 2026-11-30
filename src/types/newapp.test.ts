@@ -147,6 +147,7 @@ describe('Tipos de nueva aplicación (design 6.4)', () => {
       description: string
       viewNames: string[]
       html: string
+      demoUrl?: string
       filename: string
       sizeBytes: number
       generatorVersion: string
