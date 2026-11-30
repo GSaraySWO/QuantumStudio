@@ -52,7 +52,10 @@ describe('Recorrido de nueva aplicación', () => {
     expect(await screen.findByRole('heading', { level: 2, name: esText('cost.title') })).toBeInTheDocument()
     await screen.findByText(esText('cost.summaryTitle'))
     expect(screen.getByText(esText('cost.notice.illustrative'))).toBeInTheDocument()
-    expect(screen.getByText(esText('cost.notice.noChileRegion', { region: 'São Paulo (sa-east-1)' }))).toBeInTheDocument()
+    expect(screen.getByText('AWS Chile')).toBeInTheDocument()
+    expect(screen.getByText('Próximamente')).toBeInTheDocument()
+    expect(screen.queryByText(/São Paulo/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Descargar HTML/ })).not.toBeInTheDocument()
 
     const openButton = await screen.findByRole('button', { name: esText('newapp.result.open') })
     await user.dblClick(openButton)
@@ -68,7 +71,7 @@ describe('Recorrido de nueva aplicación', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/'))
   }, 40000)
 
-  it('una ventana bloqueada ofrece la descarga como alternativa', async () => {
+  it('una ventana bloqueada informa que deben permitirse ventanas emergentes', async () => {
     open.mockReturnValue(null)
     const user = userEvent.setup()
     renderApp('/nueva-app/origen', { services: fastServices() })
@@ -77,7 +80,8 @@ describe('Recorrido de nueva aplicación', () => {
     await user.click(screen.getByRole('button', { name: esText('newapp.source.generate') }))
     await user.click(await screen.findByRole('button', { name: esText('newapp.result.open') }, { timeout: 12000 }))
     expect(await screen.findByText(esText('newapp.result.blockedTitle'))).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: esText('newapp.result.download') })).toBeInTheDocument()
+    expect(screen.getByText(esText('newapp.result.blockedDescription'))).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Descargar HTML/ })).not.toBeInTheDocument()
   }, 40000)
 
   it('formulario personalizado: errores, foco, valores conservados y envío', async () => {
@@ -212,7 +216,7 @@ describe('Recorrido de nueva aplicación', () => {
     expect(await screen.findByText(esText('cost.errorTitle'), {}, { timeout: 12000 })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /Diagrama de arquitectura de/ })).toBeInTheDocument()
     expect(await screen.findByRole('button', { name: esText('newapp.result.open') })).toBeInTheDocument()
-    expect(screen.getByText(esText('cost.notice.noChileRegion', { region: 'São Paulo (sa-east-1)' }))).toBeInTheDocument()
+    expect(screen.queryByText(/AWS no tiene una región en Chile/)).not.toBeInTheDocument()
     const panel = screen.getByText(esText('cost.errorTitle')).closest<HTMLElement>('[role="alert"]')!
     await user.click(within(panel).getByRole('button', { name: esText('common.actions.retry') }))
     expect(await screen.findByText(esText('cost.summaryTitle'))).toBeInTheDocument()

@@ -11,7 +11,6 @@ export function buildStyles(accent: string): string {
   return `:root{--accent:${safeAccent(accent)};--bg:#f6f7f9;--surface:#fff;--text:#1f2937;--muted:#4b5563;--border:#d1d5db}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-.mock-banner{background:#fef3c7;color:#78350f;border-bottom:1px solid #f59e0b;padding:.5rem 1rem;font-size:.875rem;text-align:center}
 .app-header{background:var(--accent);color:#fff;padding:1rem}
 .app-header h1{margin:0;font-size:1.25rem;overflow-wrap:anywhere}
 .app-header p{margin:.25rem 0 0;font-size:.875rem;overflow-wrap:anywhere}

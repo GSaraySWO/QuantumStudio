@@ -1,4 +1,4 @@
-import { Download, ExternalLink, TriangleAlert } from 'lucide-react'
+import { ExternalLink, TriangleAlert } from 'lucide-react'
 import { ListSkeleton } from '@/components/common/Skeletons'
 import { StatePanel } from '@/components/common/StatePanel'
 import { Section } from '@/components/layout/Section'
@@ -42,10 +42,6 @@ function AppDetails({ app }: { app: GeneratedApplication }) {
         <Button type="button" variant="ai" onClick={launcher.open} aria-disabled={launcher.locked ? true : undefined}>
           <ExternalLink aria-hidden="true" />
           {t('newapp.result.open')}
-        </Button>
-        <Button type="button" variant={launcher.status === 'blocked' ? 'default' : 'outline'} onClick={launcher.download}>
-          <Download aria-hidden="true" />
-          {t('newapp.result.download')}
         </Button>
       </div>
       {launcher.status === 'blocked' ? (

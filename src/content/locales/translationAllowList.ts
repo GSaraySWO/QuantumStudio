@@ -24,11 +24,11 @@ export const TRANSLATION_ALLOW_LIST: readonly AllowEntry[] = [
   { locales: BOTH, key: 'scenarios.modernization.title', reason: 'provisional-A24', note: 'Nombre de producto; A24 pendiente' },
   { locales: BOTH, key: 'scenarios.new-app.title', reason: 'provisional-A24', note: 'Nombre de producto; A24 pendiente' },
   { locales: BOTH, key: 'scenarios.modernization.badges.aws', reason: 'product-name', note: 'Marca AWS' },
+  { locales: BOTH, key: 'cost.chileRegion', reason: 'same-word', note: 'Nombre AWS Chile conservado en los tres idiomas' },
   { locales: BOTH, key: 'architecture.services.api-gateway.category', reason: 'technical-name', note: 'Término técnico "API"' },
   { locales: BOTH, key: 'shell.documentTitle', reason: 'placeholder-only', note: 'Solo marcadores y separador' },
   { locales: BOTH, key: 'workflow.simulation.percentValue', reason: 'placeholder-only', note: 'Solo el porcentaje con formato del idioma' },
   { locales: BOTH, key: 'architecture.connectionItem', reason: 'placeholder-only', note: 'Solo marcadores y flecha' },
-  { locales: BOTH, key: 'cost.regionWithSuffix', reason: 'placeholder-only', note: 'Solo marcadores y raya' },
   { locales: BOTH, key: 'cost.basisApprox', reason: 'placeholder-only', note: 'Solo marcadores; la unidad se traduce aparte' },
   { locales: BOTH, key: 'cost.differenceValue', reason: 'placeholder-only', note: 'Solo marcadores' },
   { locales: BOTH, key: 'cost.columns.regionUsd', reason: 'placeholder-only', note: 'Nombre de región y código USD' },
@@ -57,8 +57,6 @@ export const TRANSLATION_ALLOW_LIST: readonly AllowEntry[] = [
 
 /** Claves cuya redacción es provisional por una decisión pendiente. Deben estar traducidas igualmente. */
 export const PROVISIONAL_KEYS: readonly { key: string; decision: 'A17' | 'A24' }[] = [
-  { key: 'cost.regionalAlternative', decision: 'A17' },
-  { key: 'cost.notice.noChileRegion', decision: 'A17' },
   { key: 'cost.notice.illustrative', decision: 'A17' },
   { key: 'scenarios.modernization.title', decision: 'A24' },
   { key: 'scenarios.new-app.title', decision: 'A24' },

@@ -1,4 +1,3 @@
-import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 import { collectConsoleErrors, expectNoHorizontalOverflow, FAST } from './helpers'
 
@@ -22,26 +21,24 @@ test('J-B plantilla: generación, aplicación en una pestaña nueva, arquitectur
   await expect(page.getByRole('heading', { level: 2, name: 'Aplicación generada' })).toBeVisible()
   await expect(page.getByRole('heading', { level: 2, name: 'Arquitectura AWS propuesta' })).toBeVisible()
   await expect(page.getByRole('heading', { level: 2, name: 'Comparación de costos por región' })).toBeVisible()
-  await expect(page.getByText('AWS no tiene una región en Chile.', { exact: false })).toBeVisible()
   await expect(page.getByText('Todos los precios son estimaciones ilustrativas', { exact: false })).toBeVisible()
-  await expect(page.getByText('Más económica').first()).toBeVisible()
+  await expect(page.getByText('AWS Chile', { exact: true })).toBeVisible()
+  await expect(page.getByText('Próximamente', { exact: true })).toBeVisible()
+  await expect(page.getByText(/São Paulo|Diferencia \(USD\)|Supuestos de la estimación/)).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Descargar HTML' })).toHaveCount(0)
   await expectNoHorizontalOverflow(page)
 
   const [popup] = await Promise.all([context.waitForEvent('page'), page.getByRole('button', { name: 'Abrir aplicación' }).click()])
   await popup.waitForLoadState('domcontentloaded')
   expect(popup.url()).toMatch(/^blob:/)
   await expect(popup.getByRole('navigation', { name: 'Vistas de la aplicación' })).toBeVisible()
+  await expect(popup.getByText('Aplicación simulada generada para demostración con datos sintéticos')).toHaveCount(0)
   const views = popup.getByRole('navigation', { name: 'Vistas de la aplicación' }).getByRole('button')
   expect(await views.count()).toBeGreaterThanOrEqual(3)
   await views.nth(1).click()
   await expect(views.nth(1)).toHaveAttribute('aria-current', /.+/)
   expect(await popup.evaluate(() => window.opener)).toBeNull()
   await popup.close()
-
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar HTML' }).click()])
-  expect(download.suggestedFilename()).toMatch(/\.html$/)
-  const path = await download.path()
-  expect(await readFile(path, 'utf8')).toMatch(/<!doctype html>/i)
 
   await page.getByRole('button', { name: 'Mostrar vista previa' }).click()
   await expect(page.locator('iframe[sandbox="allow-scripts"]')).toBeVisible()

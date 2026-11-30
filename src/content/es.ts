@@ -102,16 +102,14 @@ export const businessDomainLabels: Record<BusinessDomainId, string> = {
   other: 'Otro',
 }
 
-/** Etiquetas exactas de regiones (design 12.3, D2). `sa-east-1` no es una región de Chile. */
+/** Etiquetas visibles para la comparación de costos. */
 export const regionLabels: Record<AwsRegionId, string> = {
-  'sa-east-1': 'São Paulo (sa-east-1) — alternativa regional para Chile',
+  'sa-east-1': 'AWS Chile — Próximamente',
   'us-east-1': 'US East N. Virginia (us-east-1)',
 }
 
-/** Textos obligatorios (design 12.3; Req 12.9 y 12.10). */
+/** Aviso de que los precios son ilustrativos. */
 export const notices = {
-  noChileRegion:
-    'AWS no tiene una región en Chile. São Paulo (sa-east-1) se muestra como alternativa regional para Chile.',
   illustrative:
     'Todos los precios son estimaciones simuladas e ilustrativas en USD y no corresponden a precios oficiales de AWS.',
 } as const
@@ -263,7 +261,6 @@ export const es = {
   },
   /** Textos de la aplicación generada (Req 10.18) y de su runtime. Se incrustan como datos en el documento. */
   generatedApp: {
-    banner: 'Aplicación simulada generada para demostración con datos sintéticos',
     noScript: 'Esta aplicación simulada necesita JavaScript para mostrar sus vistas.',
     navLabel: 'Vistas de la aplicación',
     search: 'Buscar',

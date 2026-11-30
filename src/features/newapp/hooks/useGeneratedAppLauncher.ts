@@ -6,18 +6,16 @@ export type LauncherStatus = 'idle' | 'opened' | 'blocked' | 'error'
 
 /** Tiempo durante el cual se ignoran activaciones repetidas del botón (edge case 5, Req 17.6). */
 export const OPEN_LOCK_MS = 600
-const DOWNLOAD_REVOKE_MS = 1000
 
 export interface GeneratedAppLauncher {
   status: LauncherStatus
   /** Abre la aplicación en una pestaña nueva. Debe llamarse de forma síncrona desde el manejador del clic. */
   open: () => void
-  download: () => void
   /** Verdadero durante la ventana en la que se ignoran nuevas activaciones. */
   locked: boolean
 }
 
-/** Abre o descarga el HTML generado mediante una URL de Blob (design 9.3, Req 10.10 a 10.14). */
+/** Abre el HTML generado mediante una URL de Blob (design 9.3, Req 10.10 a 10.14). */
 export function useGeneratedAppLauncher(
   app: GeneratedApplication | null,
   registry: BlobUrlRegistry = blobUrlRegistry,
@@ -72,20 +70,6 @@ export function useGeneratedAppLauncher(
     }
   }, [app, registry, setStatus])
 
-  const download = useCallback(() => {
-    if (!app) return
-    const key = `download:${app.id}`
-    const url = registry.getOrCreateUrl(key, app.html)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = app.filename
-    link.rel = 'noopener'
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
-    registry.revokeAfter(key, DOWNLOAD_REVOKE_MS)
-  }, [app, registry])
-
-  return { status, open, download, locked }
+  return { status, open, locked }
 }
 

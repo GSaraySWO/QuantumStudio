@@ -3,7 +3,6 @@
  * (design 22.2, D19), no de los diccionarios del Studio. La fase 29 agrega en y pt-BR con la misma estructura.
  */
 export const generatedAppEs = {
-  banner: 'Aplicación simulada generada para demostración con datos sintéticos',
   noScript: 'Esta aplicación simulada necesita JavaScript para mostrar sus vistas.',
   navLabel: 'Vistas de la aplicación',
   search: 'Buscar',

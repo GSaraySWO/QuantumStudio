@@ -89,12 +89,11 @@ describe('referencias estáticas en los tres idiomas', () => {
           ...architecture.rationale.map((line) => line.key),
           ...cost.rows.map((row) => row.basis.key),
           ...cost.metadata.assumptions.map((line) => line.key),
-          ...cost.regions.flatMap((region) => (region.region.suffixKey ? [region.region.suffixKey] : [])),
           `cost.tiers.${cost.usageProfile.tier}`,
         ],
         `arquitectura y costos de ${source.kind === 'template' ? source.templateId : 'custom'}`,
       )
     }
-    expectKeysResolveInAllLocales(['cost.notice.noChileRegion', 'cost.notice.illustrative', 'cost.regionalAlternative'], 'avisos de costos (A17)')
+    expectKeysResolveInAllLocales(['cost.notice.illustrative', 'cost.chileRegion', 'cost.comingSoon'], 'avisos de costos')
   })
 })

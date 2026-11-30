@@ -62,14 +62,4 @@ describe('useGeneratedAppLauncher', () => {
     act(() => result.current.open())
     expect(open).toHaveBeenCalledTimes(2)
   })
-
-  it('la descarga usa su propia URL y la revoca', () => {
-    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
-    const { api, result } = setup()
-    act(() => result.current.download())
-    expect(click).toHaveBeenCalledTimes(1)
-    vi.advanceTimersByTime(1000)
-    expect(api.revokeObjectURL).toHaveBeenCalledTimes(1)
-    click.mockRestore()
-  })
 })

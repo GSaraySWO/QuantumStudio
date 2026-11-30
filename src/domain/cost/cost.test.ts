@@ -68,15 +68,9 @@ describe('calculateCostComparison (8.2)', () => {
   it('el orden de regiones es [sa-east-1, us-east-1] y ninguna se modela como Chile', () => {
     const cost = calculateCostComparison(arch('crm'))
     expect(cost.regions.map((r) => r.region.id)).toEqual(['sa-east-1', 'us-east-1'])
-    // Nombres técnicos sin traducir; el sufijo de São Paulo es una clave (A17, pendiente).
+    // Los nombres técnicos internos se conservan; la interfaz oculta estos importes tras la etiqueta Próximamente.
     expect(cost.regions[0].region.displayName).toBe('São Paulo (sa-east-1)')
     expect(cost.regions[1].region.displayName).toBe('US East N. Virginia (us-east-1)')
-    expect(cost.regions[0].region.suffixKey).toBe('cost.regionalAlternative')
-    expect(cost.regions[1].region.suffixKey).toBeUndefined()
-    const es = tFor('es')
-    expect(es('cost.regionWithSuffix', { name: cost.regions[0].region.displayName, suffix: { key: 'cost.regionalAlternative' } })).toBe(
-      'São Paulo (sa-east-1) — alternativa regional para Chile',
-    )
     for (const region of cost.regions) expect(region.region.displayName).not.toMatch(/chile/i)
     cost.regions.forEach((r) => expect(r.region.isChileRegion).toBe(false))
   })
@@ -242,7 +236,7 @@ describe('calculateCostComparison (8.2)', () => {
     // La base de cálculo lleva la cantidad como número crudo (Req 26.6).
     expect(gateway?.basis.params?.quantity).toBe(1_500_000)
     expectKeysResolveInAllLocales(
-      [...cost.rows.map((r) => r.basis.key), ...cost.metadata.assumptions.map((a) => a.key), 'cost.regionalAlternative', 'cost.notice.noChileRegion', 'cost.notice.illustrative'],
+      [...cost.rows.map((r) => r.basis.key), ...cost.metadata.assumptions.map((a) => a.key), 'cost.notice.illustrative'],
       'cost',
     )
     expect(JSON.stringify(cost)).not.toMatch(/[áéíóúñ]/)

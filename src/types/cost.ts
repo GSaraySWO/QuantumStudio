@@ -123,8 +123,6 @@ export interface RegionDescriptor {
   displayName: string
   /** Nombre corto de la región para encabezados, por ejemplo "São Paulo". */
   shortName: string
-  /** Sufijo traducible, por ejemplo la alternativa regional para Chile (A17). */
-  suffixKey?: MessageKey
   /** Ninguna región se modela como Chile (Req 12.8). */
   isChileRegion: false
 }

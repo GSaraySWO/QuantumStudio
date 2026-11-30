@@ -30,8 +30,8 @@ describe('plurales por idioma (Req 24.21, design 19.5)', () => {
   })
 })
 
-describe('avisos de región en cada idioma (Req 12.8 a 12.10, A17 provisional)', () => {
-  it.each<Locale>(['en', 'pt-BR'])('%s muestra ambos avisos y ninguna región se presenta como región de Chile', (locale) => {
+describe('traducciones de costos regionales', () => {
+  it.each<Locale>(['en', 'pt-BR'])('%s mantiene el aviso ilustrativo sin exponer texto de São Paulo', (locale) => {
     const prefs = createTestPreferences({ locale })
     const { container } = render(
       <LocaleProvider initialLocale={locale} store={prefs.store}>
@@ -39,13 +39,13 @@ describe('avisos de región en cada idioma (Req 12.8 a 12.10, A17 provisional)',
       </LocaleProvider>,
     )
     const t = tFor(locale)
-    expect(screen.getByText(t('cost.notice.noChileRegion', { region: 'São Paulo (sa-east-1)' }))).toBeVisible()
     expect(screen.getByText(t('cost.notice.illustrative'))).toBeVisible()
+    expect(t('cost.chileRegion')).toBe('AWS Chile')
+    expect(t('cost.comingSoon')).not.toBe('')
     const text = container.textContent ?? ''
-    expect(text).toContain('São Paulo (sa-east-1)')
-    expect(text).not.toMatch(/Chile \(sa-east-1\)|sa-east-1\)? (is|é) (a|uma) (Region|região) (in|no) Chile/i)
-    const label = t('cost.regionWithSuffix', { name: 'São Paulo (sa-east-1)', suffix: { key: 'cost.regionalAlternative' } })
-    expect(label.startsWith('São Paulo (sa-east-1) — ')).toBe(true)
+    expect(text).not.toContain('São Paulo (sa-east-1)')
+    expect(text).not.toContain('AWS has no Region in Chile')
+    expect(text).not.toContain('A AWS não tem uma região no Chile')
   })
 
   it('los nombres técnicos no se traducen', () => {

@@ -19,7 +19,6 @@ interface CostComparisonSectionProps {
 }
 
 function CostBody({ cost }: { cost: CostComparison }) {
-  const t = useT()
   const breakpoint = useBreakpoint()
   return (
     <>
@@ -27,16 +26,6 @@ function CostBody({ cost }: { cost: CostComparison }) {
       <UsageProfileSummary usageProfile={cost.usageProfile} />
       <CostSummaryBanner cost={cost} />
       {breakpoint === 'mobile' ? <CostCardList cost={cost} /> : <CostTable cost={cost} />}
-      <section aria-labelledby="cost-assumptions-title" className="space-y-2">
-        <h3 id="cost-assumptions-title" className="text-base font-semibold">
-          {t('cost.assumptionsTitle')}
-        </h3>
-        <ul className="list-disc space-y-1 pl-5 text-sm">
-          {cost.metadata.assumptions.map((line) => (
-            <li key={line.key}>{t.message(line)}</li>
-          ))}
-        </ul>
-      </section>
     </>
   )
 }
@@ -53,7 +42,7 @@ export function CostComparisonSection({ cost, loading = false, error = null, onR
       <>
         <RegionNotice />
         <CardSkeleton cards={2} label={t('cost.loading')} />
-        <TableSkeleton rows={5} columns={4} label={t('cost.loading')} />
+        <TableSkeleton rows={5} columns={2} label={t('cost.loading')} />
       </>
     )
   } else if (error) {

@@ -16,8 +16,8 @@ import { MICRO_CENTS_PER_CENT, type PricingModel, type ServicePricing, type Usag
 export const COST_REGIONS: readonly [AwsRegionId, AwsRegionId] = ['sa-east-1', 'us-east-1']
 
 const REGION_DESCRIPTORS: Record<AwsRegionId, RegionDescriptor> = {
-  // Nombres y códigos técnicos (design 12.3). São Paulo lleva el sufijo traducible de alternativa regional (A17).
-  'sa-east-1': { id: 'sa-east-1', displayName: 'São Paulo (sa-east-1)', shortName: 'São Paulo', suffixKey: 'cost.regionalAlternative', isChileRegion: false },
+  // Nombres y códigos técnicos de las regiones usadas por el modelo de precios.
+  'sa-east-1': { id: 'sa-east-1', displayName: 'São Paulo (sa-east-1)', shortName: 'São Paulo', isChileRegion: false },
   'us-east-1': { id: 'us-east-1', displayName: 'US East N. Virginia (us-east-1)', shortName: 'N. Virginia', isChileRegion: false },
 }
 

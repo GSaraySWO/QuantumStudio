@@ -6,7 +6,6 @@ import { tFor } from '@/test/localeFixtures'
 import { calculateCostComparison } from '@/domain/cost'
 import type { PricingModel } from '@/domain/cost'
 import { architectureFor, TEMPLATE_IDS } from '@/test/architectureFixtures'
-import { equalPricingModel } from '@/test/costFixtures'
 import { matchMediaMock } from '@/test/matchMedia'
 import type { CostComparison, ServiceError, TemplateId } from '@/types'
 import { createFormatters } from '@/i18n/formatters'
@@ -14,7 +13,6 @@ import { CostCardList } from './CostCardList'
 import { CostComparisonSection } from './CostComparisonSection'
 import { CostSummaryBanner } from './CostSummaryBanner'
 import { CostTable } from './CostTable'
-import { signedMoney } from './signedMoney'
 import { RegionNotice } from './RegionNotice'
 import { UsageProfileSummary } from './UsageProfileSummary'
 const esText = tFor('es')
@@ -23,30 +21,20 @@ const fmt = createFormatters('es')
 const norm = (text: string) => text.replace(/[\u00A0\u202F]/g, ' ')
 const formatUsd = (value: number) => fmt.money(value)
 const formatUsdWithCode = (value: number) => norm(fmt.moneyWithCode(value))
-const formatSignedUsd = (value: number) => signedMoney(fmt, value)
-const NO_CHILE_NOTICE = esText('cost.notice.noChileRegion', { region: 'São Paulo (sa-east-1)' })
-const SAO_PAULO_LABEL = esText('cost.regionWithSuffix', { name: 'São Paulo (sa-east-1)', suffix: { key: 'cost.regionalAlternative' } })
+const AWS_CHILE_LABEL = esText('cost.chileRegion')
 const VIRGINIA_LABEL = 'US East N. Virginia (us-east-1)'
 const USAGE_LABEL_KEYS = ['tier', 'monthlyActiveUsers', 'monthlyApiRequests', 'storageGb', 'dataTransferOutGb', 'databaseStorageGb', 'monthlyAiRequests'] as const
 
 const costFor = (id: TemplateId, pricing?: PricingModel): CostComparison => calculateCostComparison(architectureFor(id), { pricing })
-const equalCost = (): CostComparison => {
-  const base = costFor('crm')
-  const rows = base.rows.map((r) => ({ ...r, amountCents: { 'sa-east-1': r.amountCents['us-east-1'], 'us-east-1': r.amountCents['us-east-1'] }, differenceCents: 0 }))
-  const total = rows.reduce((s, r) => s + r.amountCents['us-east-1'], 0)
-  const regions = base.regions.map((r) => ({ ...r, totalCents: total, lines: rows.map((row) => ({ serviceId: row.serviceId, amountCents: row.amountCents[r.region.id] })) })) as CostComparison['regions']
-  return { ...base, rows, regions, totalDifferenceCents: 0, totalDifferencePercent: 0, cheaperRegion: null }
-}
 const failure = (overrides: Partial<ServiceError> = {}): ServiceError => ({ code: 'SIMULATED_FAILURE', retryable: true, ...overrides })
 /** Convierte "1.234,56" en centavos. */
 const cents = (text: string): number => Math.round(Number(text.replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, '')) * 100)
 
 describe('RegionNotice (8.4)', () => {
-  it('muestra ambos avisos con el texto exacto', () => {
+  it('muestra el aviso de precios ilustrativos, pero no el aviso de región chilena', () => {
     render(<RegionNotice />)
-    expect(screen.getByText(NO_CHILE_NOTICE)).toBeVisible()
     expect(screen.getByText(esText('cost.notice.illustrative'))).toBeVisible()
-    expect(NO_CHILE_NOTICE).toBe('AWS no tiene una región en Chile. São Paulo (sa-east-1) se muestra como alternativa regional para Chile.')
+    expect(screen.queryByText(/AWS no tiene una región en Chile/)).toBeNull()
     expect(esText('cost.notice.illustrative')).toBe('Todos los precios son estimaciones ilustrativas en USD y no corresponden a precios oficiales de AWS.')
   })
 })
@@ -64,70 +52,30 @@ describe('UsageProfileSummary (8.4)', () => {
 })
 
 describe('CostSummaryBanner (8.4)', () => {
-  it('usa las etiquetas exactas de región y marca N. Virginia como más económica con texto', () => {
+  it('muestra AWS Chile como próximamente y no expone precios modelados para esa región', () => {
     const cost = costFor('crm')
     const { container } = render(<CostSummaryBanner cost={cost} />)
-    expect(screen.getByText(SAO_PAULO_LABEL)).toBeInTheDocument()
+    expect(screen.getByText(AWS_CHILE_LABEL)).toBeInTheDocument()
+    expect(screen.getByText(esText('cost.comingSoon'))).toBeInTheDocument()
     expect(screen.getByText(VIRGINIA_LABEL)).toBeInTheDocument()
-    expect(screen.getAllByText(esText('cost.cheaperBadge'))).toHaveLength(1)
-    expect(container.querySelector('[data-region="us-east-1"]')?.textContent).toContain(esText('cost.cheaperBadge'))
-    expect(container.querySelector('[data-region="sa-east-1"]')?.textContent).not.toContain(esText('cost.cheaperBadge'))
-    expect(screen.queryByText(esText('cost.equalCost'))).toBeNull()
-  })
-
-  it('muestra los totales y la diferencia en USD y porcentaje', () => {
-    const cost = costFor('crm')
-    render(<CostSummaryBanner cost={cost} />)
-    expect(screen.getByText(formatUsdWithCode(cost.regions[0].totalCents))).toBeInTheDocument()
+    expect(container.querySelector('[data-region="sa-east-1"]')?.textContent).not.toMatch(/USD|\d/)
     expect(screen.getByText(formatUsdWithCode(cost.regions[1].totalCents))).toBeInTheDocument()
-    const expected = norm(esText('cost.differenceValue', { amount: fmt.moneyWithCode(cost.totalDifferenceCents), percent: fmt.percent(cost.totalDifferencePercent, { fractionDigits: 1 }) }))
-    expect(screen.getByText(expected)).toBeInTheDocument()
-    expect(expected).toMatch(/USD/)
-    expect(expected).toMatch(/%/)
-  })
-
-  it('con costos iguales muestra el mensaje y no resalta ninguna región', () => {
-    const { container } = render(<CostSummaryBanner cost={equalCost()} />)
-    expect(screen.getByText(esText('cost.equalCost'))).toBeInTheDocument()
-    expect(screen.queryByText(esText('cost.cheaperBadge'))).toBeNull()
-    expect(container.querySelector('[data-cheaper]')).toBeNull()
-    expect(screen.queryByText(esText('cost.differenceLabel') + ':')).toBeNull()
-  })
-
-  it('con São Paulo más económica la insignia aparece en São Paulo', () => {
-    const base = costFor('crm')
-    const flipped: CostComparison = { ...base, cheaperRegion: 'sa-east-1' }
-    const { container } = render(<CostSummaryBanner cost={flipped} />)
-    expect(container.querySelector('[data-region="sa-east-1"]')?.textContent).toContain(esText('cost.cheaperBadge'))
-  })
-
-  it('ningún elemento etiqueta una región como región de Chile', () => {
-    const { container } = render(
-      <>
-        <RegionNotice />
-        <CostSummaryBanner cost={costFor('crm')} />
-      </>,
-    )
-    const chile = [...container.querySelectorAll('*')].filter((el) => el.children.length === 0 && /Chile/.test(el.textContent ?? ''))
-    // Solo el aviso y la etiqueta de São Paulo ("alternativa regional para Chile") mencionan Chile.
-    chile.forEach((el) => expect(el.textContent).toMatch(/alternativa regional para Chile/))
-    expect(screen.getByText(VIRGINIA_LABEL).textContent).not.toMatch(/Chile/)
   })
 })
 
 describe('CostTable (8.5)', () => {
-  it('muestra el costo por servicio en ambas regiones, la diferencia y el código USD en los encabezados', () => {
+  it('muestra solo las regiones con precios disponibles y no incluye diferencia', () => {
     const cost = costFor('crm')
     render(<CostTable cost={cost} />)
-    const table = screen.getByRole('table', { name: esText('cost.tableCaption') })
+    const table = screen.getByRole('table', { name: esText('cost.tableCaption', { region: 'N. Virginia' }) })
     const headers = within(table).getAllByRole('columnheader').map((h) => h.textContent)
-    expect(headers).toEqual([esText('cost.columns.service'), esText('cost.columns.regionUsd', { region: 'São Paulo' }), esText('cost.columns.regionUsd', { region: 'N. Virginia' }), esText('cost.columns.difference')])
-    headers.slice(1).forEach((h) => expect(h).toMatch(/USD/))
+    expect(headers).toEqual([esText('cost.columns.service'), esText('cost.columns.regionUsd', { region: 'N. Virginia' })])
+    expect(headers[1]).toMatch(/USD/)
     cost.rows.forEach((row) => {
       const tr = table.querySelector(`tr[data-service="${row.serviceId}"]`)
       const cells = [...(tr?.querySelectorAll('td') ?? [])].map((td) => td.textContent)
       expect(within(tr as HTMLElement).getByRole('rowheader')).toHaveTextContent(row.serviceName)
-      expect(cells).toEqual([formatUsd(row.amountCents['sa-east-1']), formatUsd(row.amountCents['us-east-1']), formatSignedUsd(row.differenceCents)])
+      expect(cells).toEqual([formatUsd(row.amountCents['us-east-1'])])
     })
   })
 
@@ -135,11 +83,9 @@ describe('CostTable (8.5)', () => {
     const cost = costFor(id)
     const { container } = render(<CostTable cost={cost} />)
     const col = (index: number, scope: string) => [...container.querySelectorAll(`${scope} tr`)].map((tr) => tr.querySelectorAll('td')[index]?.textContent ?? '')
-    for (const index of [0, 1]) {
-      const rows = col(index, 'tbody').map(cents)
-      const total = cents(col(index, 'tfoot')[0] ?? '')
-      expect(rows.reduce((a, b) => a + b, 0)).toBe(total)
-    }
+    const rows = col(0, 'tbody').map(cents)
+    const total = cents(col(0, 'tfoot')[0] ?? '')
+    expect(rows.reduce((a, b) => a + b, 0)).toBe(total)
   })
 
   it('la fila de totales etiqueta el total mensual y la primera columna es fija', () => {
@@ -164,18 +110,17 @@ describe('CostTable (8.5)', () => {
 })
 
 describe('CostCardList (8.5)', () => {
-  it('muestra una tarjeta por servicio con ambas regiones, la diferencia y el total', () => {
+  it('muestra una tarjeta por servicio con el precio disponible y el total', () => {
     const cost = costFor('documents')
     const { container } = render(<CostCardList cost={cost} />)
     cost.rows.forEach((row) => {
       const card = container.querySelector(`li[data-service="${row.serviceId}"]`) as HTMLElement
       expect(card).toHaveTextContent(row.serviceName)
-      expect(card).toHaveTextContent(formatUsdWithCode(row.amountCents['sa-east-1']))
       expect(card).toHaveTextContent(formatUsdWithCode(row.amountCents['us-east-1']))
-      expect(card).toHaveTextContent(`${formatSignedUsd(row.differenceCents)} USD`)
+      expect(card).not.toHaveTextContent('São Paulo')
+      expect(card).not.toHaveTextContent('Diferencia')
     })
     const total = container.querySelector('li[data-total]') as HTMLElement
-    expect(total).toHaveTextContent(formatUsdWithCode(cost.regions[0].totalCents))
     expect(total).toHaveTextContent(formatUsdWithCode(cost.regions[1].totalCents))
   })
 
@@ -186,20 +131,11 @@ describe('CostCardList (8.5)', () => {
     const cards = [...container.querySelectorAll('li[data-service]')].map(values)
     const total = values(container.querySelector('li[data-total]') as Element)
     expect(cards.reduce((s, v) => s + (v[0] ?? 0), 0)).toBe(total[0])
-    expect(cards.reduce((s, v) => s + (v[1] ?? 0), 0)).toBe(total[1])
   })
 
   it('sin violaciones axe', async () => {
     const { container } = render(<CostCardList cost={costFor('crm')} />)
     expect(await axe(container)).toHaveNoViolations()
-  })
-})
-
-describe('signedMoney (antes formatSignedUsd)', () => {
-  it('formatea cero, positivos y negativos con aritmética entera', () => {
-    expect(formatSignedUsd(0)).toBe('0,00')
-    expect(formatSignedUsd(123456)).toBe('+1.234,56')
-    expect(formatSignedUsd(-5)).toBe('\u22120,05')
   })
 })
 
@@ -220,7 +156,7 @@ describe('CostComparisonSection (8.6)', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(esText('errors.service.SIMULATED_FAILURE'))
     await userEvent.click(screen.getByRole('button', { name: esText('common.actions.retry') }))
     expect(onRetry).toHaveBeenCalledTimes(1)
-    expect(screen.getByText(NO_CHILE_NOTICE)).toBeInTheDocument()
+    expect(screen.queryByText(/AWS no tiene una región en Chile/)).toBeNull()
   })
 
   it('no ofrece reintento si el error no es reintentable', () => {
@@ -241,12 +177,14 @@ describe('CostComparisonSection (8.6)', () => {
     expect(screen.getByRole('table')).toBeInTheDocument()
     expect(container.querySelector('li[data-total]')).toBeNull()
     const text = container.textContent ?? ''
-    expect(text).toContain('São Paulo (sa-east-1) — alternativa regional para Chile')
+    expect(text).toContain('AWS Chile')
+    expect(text).toContain('Próximamente')
     expect(text).toContain('US East N. Virginia (us-east-1)')
-    expect(text).toContain('AWS no tiene una región en Chile. São Paulo (sa-east-1) se muestra como alternativa regional para Chile.')
+    expect(text).not.toContain('São Paulo')
+    expect(text).not.toContain('Diferencia (USD)')
+    expect(text).not.toContain('Supuestos de la estimación')
     expect(text).toContain('Todos los precios son estimaciones ilustrativas en USD y no corresponden a precios oficiales de AWS.')
     expect(text).toContain(esText('cost.usageProfileTitle'))
-    expect(text).toContain(esText('cost.cheaperBadge'))
   })
 
   it('en tablet (768 px) usa la tabla y en móvil (767 px) usa tarjetas, sin tabla', () => {
@@ -263,20 +201,6 @@ describe('CostComparisonSection (8.6)', () => {
     const cost = costFor('crm')
     render(<CostComparisonSection cost={cost} />)
     cost.rows.forEach((row) => expect(screen.getByText(row.serviceName)).toBeInTheDocument())
-  })
-
-  it('con costos iguales muestra el mensaje y ninguna región resaltada', () => {
-    matchMediaMock(1280)
-    const { container } = render(<CostComparisonSection cost={equalCost()} />)
-    expect(screen.getByText(esText('cost.equalCost'))).toBeInTheDocument()
-    expect(screen.queryByText(esText('cost.cheaperBadge'))).toBeNull()
-    expect(container.querySelector('[data-cheaper]')).toBeNull()
-  })
-
-  it('con precios inyectados idénticos el cálculo real también produce el caso igual', () => {
-    matchMediaMock(1280)
-    render(<CostComparisonSection cost={costFor('crm', equalPricingModel())} />)
-    expect(screen.getByText(esText('cost.equalCost'))).toBeInTheDocument()
   })
 
   it.each([1280, 375])('sin violaciones axe a %s px', async (width) => {

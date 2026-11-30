@@ -35,10 +35,10 @@ describe.each(cases)('documento de %s', (_label, blueprint) => {
     expect(doc.querySelector('meta[name="viewport"]')).not.toBeNull()
   })
 
-  it('es autocontenido, determinista y muestra la etiqueta de simulación', () => {
+  it('es autocontenido, determinista y no muestra el banner de demostración', () => {
     expect(findExternalReferences(html)).toEqual([])
     expect(buildDocument(blueprint)).toBe(html)
-    expect(html).toContain(generatedAppEs.banner)
+    expect(html).not.toContain('Aplicación simulada generada para demostración con datos sintéticos')
   })
 
   it('tiene al menos 3 vistas navegables', () => {

@@ -74,29 +74,22 @@ describe('content/es', () => {
     expect(es.scenarios['new-app'].title).toBe('Quantum Solution Development')
   })
 
-  it('define etiquetas exactas de ambas regiones (design 12.3)', () => {
+  it('define etiquetas visibles de ambas regiones', () => {
     const ids: AwsRegionId[] = ['sa-east-1', 'us-east-1']
     expect(Object.keys(es.regions).sort()).toEqual([...ids].sort())
-    expect(es.region.saoPaulo).toBe('São Paulo (sa-east-1) — alternativa regional para Chile')
+    expect(es.region.saoPaulo).toBe('AWS Chile — Próximamente')
     expect(es.region.virginia).toBe('US East N. Virginia (us-east-1)')
     expect(es.regions['sa-east-1']).toBe(es.region.saoPaulo)
   })
 
-  it('usa los avisos obligatorios con el texto exacto (design 12.3)', () => {
-    expect(es.notice.noChileRegion).toBe(
-      'AWS no tiene una región en Chile. São Paulo (sa-east-1) se muestra como alternativa regional para Chile.',
-    )
+  it('conserva el aviso de precios ilustrativos', () => {
     expect(es.notice.illustrative).toBe(
       'Todos los precios son estimaciones simuladas e ilustrativas en USD y no corresponden a precios oficiales de AWS.',
     )
   })
 
-  it('ninguna etiqueta describe sa-east-1 como una región de Chile', () => {
-    const forbidden = /regi[oó]n (de|en) Chile|Chile \(sa-east-1\)|sa-east-1[^.]*regi[oó]n (de|en) Chile/i
-    expect(es.region.saoPaulo).not.toMatch(forbidden)
-    expect(es.region.saoPaulo).toMatch(/alternativa regional para Chile/)
-    // El único texto que menciona "región en Chile" es la negación obligatoria.
-    expect(es.notice.noChileRegion.startsWith('AWS no tiene una región en Chile.')).toBe(true)
+  it('indica que AWS Chile aún no tiene precios disponibles', () => {
+    expect(es.region.saoPaulo).toContain('Próximamente')
     expect(es.regions['us-east-1']).not.toMatch(/Chile/)
   })
 

@@ -51,7 +51,6 @@ export function buildDocument(blueprint: Blueprint): string {
     `<meta name="viewport" content="width=device-width, initial-scale=1">\n` +
     `<meta http-equiv="Content-Security-Policy" content="${escapeHtml(CSP)}">\n` +
     `<title>${title}</title>\n<style>${buildStyles(blueprint.accent)}</style>\n</head>\n<body>\n` +
-    `<div class="mock-banner" role="note">${escapeHtml(generatedAppEs.banner)}</div>\n` +
     `<header class="app-header"><h1>${title}</h1><p>${escapeHtml(blueprint.domainLabel)}. ${escapeHtml(blueprint.description)}</p></header>\n` +
     `<nav class="app-nav" aria-label="${escapeHtml(generatedAppEs.navLabel)}">${nav}</nav>\n` +
     `<main>${sections}<noscript><p>${escapeHtml(generatedAppEs.noScript)}</p></noscript></main>\n` +

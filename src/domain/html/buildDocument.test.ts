@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { generatedAppEs } from './catalogs/es'
 import { minimalBlueprint } from '@/test/htmlFixtures'
 import { findExternalReferences } from '@/test/selfContained'
 import { buildDocument } from './buildDocument'
@@ -33,8 +32,8 @@ describe('buildDocument (6.1)', () => {
     expect(doc.title).toBe('Mi <App> & "Co"')
   })
 
-  it('muestra el aviso visible de aplicación simulada', () => {
-    expect(doc.querySelector('.mock-banner')?.textContent).toBe(generatedAppEs.banner)
+  it('no muestra el banner de demostración', () => {
+    expect(doc.querySelector('.mock-banner')).toBeNull()
   })
 
   it('tiene una sola estructura html, head y body, con una región por vista', () => {

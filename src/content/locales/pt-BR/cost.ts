@@ -10,11 +10,10 @@ export const cost: Messages['cost'] = {
   loading: 'Calculando a estimativa de custos…',
   errorTitle: 'Não foi possível calcular a estimativa de custos',
   empty: 'Ainda não há uma estimativa de custos para mostrar.',
-  noticeLabel: 'Avisos sobre regiões e preços',
-  regionalAlternative: 'alternativa regional para o Chile',
-  regionWithSuffix: '{name} — {suffix}',
+  noticeLabel: 'Aviso sobre preços',
+  chileRegion: 'AWS Chile',
+  comingSoon: 'Em breve',
   notice: {
-    noChileRegion: 'A AWS não tem uma região no Chile. {region} é exibida como alternativa regional para o Chile.',
     illustrative: 'Todos os preços são estimativas ilustrativas em USD e não correspondem a preços oficiais da AWS.',
   },
   usageProfileTitle: 'Perfil de uso presumido',
@@ -45,7 +44,7 @@ export const cost: Messages['cost'] = {
   equalCost: 'Custo estimado igual nas duas regiões',
   differenceLabel: 'Diferença entre os totais',
   differenceValue: '{amount} ({percent})',
-  tableCaption: 'Custo mensal estimado por serviço e região, em USD',
+  tableCaption: 'Custo mensal estimado por serviço em {region}, em USD',
   columns: {
     service: 'Serviço',
     regionUsd: '{region} (USD)',
