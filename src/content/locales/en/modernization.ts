@@ -138,7 +138,11 @@ export const modernization: Messages['modernization'] = {
     },
     placeholderTitle: 'Sample content (placeholder)',
     placeholderNote:
-      'This report is not real. The final content (findings, technical debt and recommendations) will be added in a later phase and will replace this placeholder.',
+      'This is a static sample report for the selected technology, not the actual result of the simulated assessment. Its content is shown in its original language.',
+    openFullscreen: 'Show in full screen',
+    previewTitle: 'Sample report for {name}',
+    sampleLoading: 'Loading the sample report…',
+    sampleErrorTitle: 'The sample report could not be loaded',
     placeholderSections: {
       findings: 'Assessment findings',
       debt: 'Identified technical debt',

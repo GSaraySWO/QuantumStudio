@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Current State — F&C</title>
+  <link rel="stylesheet" href="../report.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3"></script>
+</head>
+<body>
+<button class="mobile-toggle" aria-label="Menu">☰</button>
+<div class="report-layout">
+  <aside class="report-sidebar">
+    <div class="logo">Quantum App Modernization</div>
+    <nav>
+      <a href="index.html">Executive Summary</a>
+      <a href="estado-actual.html" class="active">Current State</a>
+      <a href="radar-brechas.html">Gap Radar</a>
+      <a href="riesgos-cuantificados.html">Quantified Risks</a>
+      <a href="oportunidad.html">Opportunity</a>
+      <a href="opciones-caminos.html">Options and Paths</a>
+      <a href="inversion-retorno.html">Investment and Return</a>
+      <a href="proximos-pasos.html">Next Steps</a>
+    </nav>
+    <div style="margin-top:auto; padding-top:var(--sp-6); border-top:1px solid var(--border-default);"><small style="color:var(--text-muted);">QBank<br>2026-07-06</small></div>
+  </aside>
+  <main class="report-main">
+    <img src="https://www.softwareone.com/-/media/images/logos/softwareone-logo-blk.svg" alt="SoftwareOne" class="swo-logo">
+    <h1>Current State</h1>
+    <p class="subtitle">F&C (Finance & Compliance) — QBank</p>
+    <section>
+      <h2>What the application does</h2>
+      <p>F&C is the system that manages the full lifecycle of Finance & Compliance guarantees for QBank. It supports 6 critical business processes: quota reservations, guarantee approval, commission billing, portfolio management, claims, and reporting. All regulated by Colombia's Financial Superintendency.</p>
+    </section>
+    <section>
+      <h2>What it runs on</h2>
+      <p>A web platform over 8 years old (ASP.NET WebForms + .NET Framework 4.6.1) without security updates. It runs on internal IIS servers, connected to enterprise Oracle and corporate banking-core services through SOAP and REST.</p>
+      <div class="chart-container">
+        <div class="chart-title">Context Diagram — Current Architecture</div>
+        <div style="padding:var(--sp-6); overflow-x:auto;">
+          <div style="display:grid; grid-template-columns:180px 1fr 180px; gap:var(--sp-6); align-items:center; min-width:650px;">
+            <div style="display:flex; flex-direction:column; gap:var(--sp-4); align-items:center;">
+              <div style="font-size:0.714rem; font-weight:600; color:var(--text-muted); text-transform:uppercase;">Actors</div>
+              <div style="text-align:center;"><div style="width:36px; height:36px; border-radius:50%; background:var(--azul-1); border:2px solid var(--azul-5); margin:0 auto;"></div><span style="font-size:0.786rem;">Branch Operator</span></div>
+              <div style="text-align:center;"><div style="width:36px; height:36px; border-radius:50%; background:var(--azul-1); border:2px solid var(--azul-5); margin:0 auto;"></div><span style="font-size:0.786rem;">Back Office</span></div>
+            </div>
+            <div>
+              <div style="border:3px solid var(--brand-primary); border-radius:var(--radius-xl); padding:var(--sp-6); text-align:center;">
+                <div style="font-size:0.714rem; font-weight:600; color:var(--text-muted); text-transform:uppercase;">System</div>
+                <div style="font-size:1.286rem; font-weight:700;">F&C</div>
+                <div style="font-size:0.857rem; color:var(--text-muted);">90,046 LOC · 13 proyectos · 87 pantallas</div>
+                <div style="display:flex; flex-wrap:wrap; gap:var(--sp-2); justify-content:center; margin-top:var(--sp-3); padding-top:var(--sp-3); border-top:1px solid var(--border-default);">
+                  <div style="padding:var(--sp-1) var(--sp-3); border-radius:var(--radius-sm); font-size:0.714rem; background:var(--rojo-1); border:1px solid var(--rojo-5); color:var(--rojo-7);">WebForms 4.x</div>
+                  <div style="padding:var(--sp-1) var(--sp-3); border-radius:var(--radius-sm); font-size:0.714rem; background:var(--rojo-1); border:1px solid var(--rojo-5); color:var(--rojo-7);">.NET 4.6.1</div>
+                  <div style="padding:var(--sp-1) var(--sp-3); border-radius:var(--radius-sm); font-size:0.714rem; background:var(--verde-1); border:1px solid var(--verde-5); color:var(--verde-7);">Oracle</div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:var(--sp-4); align-items:center;">
+              <div style="font-size:0.714rem; font-weight:600; color:var(--text-muted); text-transform:uppercase;">External Systems</div>
+              <div style="text-align:center;"><div style="width:48px; height:48px; border-radius:var(--radius-lg); background:var(--verde-1); border:2px solid var(--verde-5); margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:600; color:var(--verde-7);">DB</div><span style="font-size:0.786rem;">Oracle</span></div>
+              <div style="text-align:center;"><div style="width:48px; height:48px; border-radius:var(--radius-lg); background:var(--amarillo-2); border:2px solid var(--amarillo-5); margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:600; color:var(--amarillo-7);">OSB</div><span style="font-size:0.786rem;">Banking Core</span></div>
+              <div style="text-align:center;"><div style="width:48px; height:48px; border-radius:var(--radius-lg); background:var(--amarillo-2); border:2px solid var(--amarillo-5); margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:600; color:var(--amarillo-7);">AD</div><span style="font-size:0.786rem;">LDAP</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Affected business drivers</h2>
+      <table class="report-table">
+        <thead><tr><th>Driver</th><th>Status</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Continuity</strong></td><td><span class="badge badge--danger">Compromised</span></td><td>Unpatched platform; one incident can stop operations</td></tr>
+          <tr><td><strong>Security</strong></td><td><span class="badge badge--danger">Compromised</span></td><td>70+ vulnerabilities in a regulated system</td></tr>
+          <tr><td><strong>Time-to-Market</strong></td><td><span class="badge badge--danger">Compromised</span></td><td>Changes take weeks due to concentration and fragility</td></tr>
+          <tr><td><strong>Scalability</strong></td><td><span class="badge badge--danger">Compromised</span></td><td>Tied to a single server</td></tr>
+          <tr><td><strong>Efficiency</strong></td><td><span class="badge badge--warning">Limited</span></td><td>Manual deployments in hours</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Main findings</h2>
+      <table class="report-table">
+        <thead><tr><th>#</th><th>Hallazgo</th><th>Criticality</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Systemic SQL Injection (70+ points)</td><td><span class="badge badge--danger">High</span></td><td>Full compromise risk for financial data</td></tr>
+          <tr><td>2</td><td>.NET Framework 4.6.1 unsupported</td><td><span class="badge badge--danger">High</span></td><td>No security patches against new threats</td></tr>
+          <tr><td>3</td><td>God Classes (9,362 LOC in 2 files)</td><td><span class="badge badge--danger">High</span></td><td>Any change can affect all operations</td></tr>
+          <tr><td>4</td><td>0% test coverage</td><td><span class="badge badge--danger">High</span></td><td>Errors reach production directly</td></tr>
+          <tr><td>5</td><td>Passwords with reversible encryption</td><td><span class="badge badge--danger">High</span></td><td>Credentials can be recovered if the DB is accessed</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>TIME Matrix</h2>
+      <div class="chart-container">
+        <div class="chart-title">Business Value vs Technical Condition</div>
+        <canvas id="time-matrix"></canvas>
+      </div>
+    </section>
+    <section>
+      <h2>Current State vs Status Deseado</h2>
+      <table class="report-table">
+        <thead><tr><th>Dimension</th><th>Today</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Plataforma</strong></td><td><span class="badge badge--danger">Unsupported</span></td><td><span class="badge badge--success">Modern with active support</span></td></tr>
+          <tr><td><strong>Security</strong></td><td><span class="badge badge--danger">70+ vulns</span></td><td><span class="badge badge--success">Comprehensive protection</span></td></tr>
+          <tr><td><strong>Architecture</strong></td><td><span class="badge badge--danger">Monolithic</span></td><td><span class="badge badge--success">Domain-modular</span></td></tr>
+          <tr><td><strong>Despliegue</strong></td><td><span class="badge badge--danger">Manual</span></td><td><span class="badge badge--success">Automatizado</span></td></tr>
+          <tr><td><strong>Testing</strong></td><td><span class="badge badge--danger">0%</span></td><td><span class="badge badge--success">>60% cobertura</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <footer style="margin-top:var(--sp-12); padding-top:var(--sp-6); border-top:1px solid var(--border-default); color:var(--text-muted); font-size:0.857rem;">Analysis prepared by SoftwareOne · 2026-07-06</footer>
+  </main>
+</div>
+<script src="../report.js"></script>
+<script>
+  const colors = getFrontierColors();
+  frontierChartDefaults();
+  new Chart(document.getElementById('time-matrix'), {
+    type:'scatter',
+    data:{ datasets:[{ data:[{x:0.2,y:0.9},{x:0.25,y:0.8},{x:0.6,y:0.85},{x:0.2,y:0.7},{x:0.15,y:0.6},{x:0.75,y:0.8},{x:0.3,y:0.4},{x:0.1,y:0.3}], backgroundColor:['#F7675E','#F7675E','#288183','#F7675E','#F7675E','#288183','#F4C542','#A5A5A7'], pointRadius:10, pointHoverRadius:13 }] },
+    options:{ responsive:true, scales:{ x:{min:0,max:1,title:{display:true,text:'Technical Condition'},grid:{color:'#DADBDB'}}, y:{min:0,max:1,title:{display:true,text:'Business Value'},grid:{color:'#DADBDB'}} }, plugins:{ legend:{display:false}, tooltip:{callbacks:{label:(ctx)=>["Reservations","Billing","Banking Core","Portfolio","Auth LDAP","WS Module","Reporting","Framework"][ctx.dataIndex]}} } }
+  });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

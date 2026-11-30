@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investment and Return — F&C</title>
+  <link rel="stylesheet" href="../report.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+<button class="mobile-toggle" aria-label="Menu">☰</button>
+<div class="report-layout">
+  <aside class="report-sidebar">
+    <div class="logo">Quantum App Modernization</div>
+    <nav>
+      <a href="index.html">Executive Summary</a>
+      <a href="estado-actual.html">Current State</a>
+      <a href="radar-brechas.html">Gap Radar</a>
+      <a href="riesgos-cuantificados.html">Quantified Risks</a>
+      <a href="oportunidad.html">Opportunity</a>
+      <a href="opciones-caminos.html">Options and Paths</a>
+      <a href="inversion-retorno.html" class="active">Investment and Return</a>
+      <a href="proximos-pasos.html">Next Steps</a>
+    </nav>
+    <div style="margin-top:auto; padding-top:var(--sp-6); border-top:1px solid var(--border-default);"><small style="color:var(--text-muted);">QBank<br>2026-07-06</small></div>
+  </aside>
+  <main class="report-main">
+    <img src="https://www.softwareone.com/-/media/images/logos/softwareone-logo-blk.svg" alt="SoftwareOne" class="swo-logo">
+    <h1>Investment and Return</h1>
+    <p class="subtitle">F&C — How much do I invest and when do I recover it?</p>
+    <section>
+      <h2>Investment Summary</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-value">USD 55K</div><div class="kpi-label">Investment Total</div></div>
+        <div class="kpi-card"><div class="kpi-value">M</div><div class="kpi-label">Size</div></div>
+        <div class="kpi-card"><div class="kpi-value">12 weeks</div><div class="kpi-label">Duration</div></div>
+        <div class="kpi-card"><div class="kpi-value" style="color:var(--verde-6);">5,500 QC</div><div class="kpi-label">Credits Finales</div></div>
+        <div class="kpi-card"><div class="kpi-value" style="color:var(--verde-6);">Quantum M</div><div class="kpi-label">Package</div></div>
+      </div>
+      <table class="report-table">
+        <tbody>
+          <tr><td>Modalidad</td><td><strong>Fixed price</strong></td></tr>
+          <tr><td>True-up</td><td>Zero — no additional costs</td></tr>
+          <tr><td>Payment model</td><td>By delivered-value milestones</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>What does the investment include?</h2>
+      <table class="report-table">
+        <thead><tr><th>Phase</th><th>Deliverable</th><th>What the client receives</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Blueprint</strong></td><td>Architecture TO-BE + Plan</td><td>Validated design of the modern solution</td></tr>
+          <tr><td><strong>Sprint 0</strong></td><td>Security + Fundaciones</td><td>Vulnerabilities removed, base platform configured</td></tr>
+          <tr><td><strong>Core</strong></td><td>Critical domains</td><td>Reservations, Guarantees, and Billing running</td></tr>
+          <tr><td><strong>Consolidation</strong></td><td>Remaining domains</td><td>Portfolio, Claims completed</td></tr>
+          <tr><td><strong>Cutover</strong></td><td>Transition + Hypercare</td><td>System in production with support</td></tr>
+        </tbody>
+      </table>
+      <div class="chart-container">
+        <div class="chart-title">Investment Distribution by Area</div>
+        <canvas id="pie-inversion"></canvas>
+      </div>
+    </section>
+    <section>
+      <h2>Economic Conversion (WU to QC)</h2>
+      <div class="chart-container">
+        <div class="chart-title">Projection: Cumulative Cost vs Investment</div>
+        <canvas id="roi-chart"></canvas>
+      </div>
+      <table class="report-table">
+        <tbody>
+          <tr><td>Investment (una vez)</td><td><strong>USD 55,000</strong></td></tr>
+          <tr><td>WU estimadas (Paso 6)</td><td>19,200 WU</td></tr>
+          <tr><td>Credits base</td><td>3,840 QC</td></tr>
+          <tr><td>Applied multipliers</td><td>Tier 1 ×1.0 · Readiness High ×1.0 · Modules ×1.45</td></tr>
+          <tr><td><strong>Credits finales</strong></td><td><strong>5,500 QC</strong></td></tr>
+          <tr><td><strong>Contract value</strong></td><td><strong>USD 55,000</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Billing Schedule</h2>
+      <div class="chart-container">
+        <div class="chart-title">Payment milestones linked to deliverables</div>
+        <div id="gantt-facturacion" style="padding:var(--sp-4) 0; overflow-x:auto;"></div>
+      </div>
+      <table class="report-table">
+        <thead><tr><th>Hito</th><th>Deliverable</th><th>%</th><th>USD</th><th>Week</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Architecture TO-BE validada</td><td>20%</td><td>USD 11,000</td><td>Week 3</td></tr>
+          <tr><td>2</td><td>Security remediada + Pipeline</td><td>20%</td><td>USD 11,000</td><td>Week 5</td></tr>
+          <tr><td>3</td><td>Core domains in production</td><td>30%</td><td>USD 16,500</td><td>Week 8</td></tr>
+          <tr><td>4</td><td>Paridad funcional completa</td><td>20%</td><td>USD 11,000</td><td>Week 10</td></tr>
+          <tr><td>5</td><td>Go-live + Hypercare</td><td>10%</td><td>USD 5,500</td><td>Week 12</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Model Guarantees</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:var(--sp-4);">
+        <div class="section-card" style="text-align:center;"><div style="font-size:1.5rem;">🔒</div><div style="font-size:0.929rem; font-weight:600;">Fixed price</div><div style="font-size:0.786rem; color:var(--text-muted);">No surprises or additional costs</div></div>
+        <div class="section-card" style="text-align:center;"><div style="font-size:1.5rem;">✅</div><div style="font-size:0.929rem; font-weight:600;">Zero true-up</div><div style="font-size:0.786rem; color:var(--text-muted);">No post adjustments</div></div>
+        <div class="section-card" style="text-align:center;"><div style="font-size:1.5rem;">🎯</div><div style="font-size:0.929rem; font-weight:600;">Pay by value</div><div style="font-size:0.786rem; color:var(--text-muted);">Verifiable milestones in production</div></div>
+        <div class="section-card" style="text-align:center;"><div style="font-size:1.5rem;">🤝</div><div style="font-size:0.929rem; font-weight:600;">Hypercare incluido</div><div style="font-size:0.786rem; color:var(--text-muted);">Soporte post go-live</div></div>
+      </div>
+    </section>
+    <section>
+      <h2>Invertir Ahora vs Esperar</h2>
+      <table class="report-table">
+        <thead><tr><th>Aspect</th><th>Invertir Ahora</th><th>Esperar 12 meses</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Investment</strong></td><td>USD 55,000</td><td>USD 55,000 + incremento</td></tr>
+          <tr><td><strong>Accumulated risk</strong></td><td>Reduced from Sprint 0</td><td>USD 105,000 adicional</td></tr>
+          <tr><td><strong>Talento</strong></td><td>Equipo asignado ya</td><td>Risk of SME loss</td></tr>
+          <tr><td><strong>Costo total (3 years)</strong></td><td>USD 55,000</td><td>USD 350,000 + eventual project</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout--danger" style="margin-top:var(--sp-4);"><p><strong>Each month of delay keeps operational and regulatory exposure active</strong>; the recommendation is to start execution within a 12-week window.</p></div>
+    </section>
+    <footer style="margin-top:var(--sp-12); padding-top:var(--sp-6); border-top:1px solid var(--border-default); color:var(--text-muted); font-size:0.857rem;">Analysis prepared by SoftwareOne · 2026-07-06</footer>
+  </main>
+</div>
+<script src="../report.js"></script>
+<script>
+  const colors = getFrontierColors();
+  frontierChartDefaults();
+  createPieChart('pie-inversion', ["Consulting","Development","BD","UI","Automation","Quality","Security","Monitoring","Transition"], [3900,5800,700,2500,1200,900,1900,1000,1300], {doughnut:true});
+  new Chart(document.getElementById('roi-chart'), {
+    type:'bar',
+    data:{ labels:["Today","Month 6","Year 1","Year 2","Year 3"], datasets:[
+      {type:'line',label:'Cumulative cost of inaction',data:[0,52,105,220,350],borderColor:colors.danger,backgroundColor:'rgba(247,103,94,0.1)',fill:true,tension:0.3,pointRadius:5},
+      {type:'bar',label:'Investment (una vez)',data:[55,55,55,55,55],backgroundColor:colors.brand,borderRadius:4,maxBarThickness:50}
+    ]},
+    options:{responsive:true,scales:{y:{beginAtZero:true,grid:{color:'#DADBDB'},title:{display:true,text:'USD (miles)'}},x:{grid:{display:false}}},plugins:{legend:{position:'bottom'}}}
+  });
+  createGanttChart('gantt-facturacion', [
+    {name:"Mobilization", start:0, duration:1, color:"#A5A5A7"},
+    {name:"Modernization Blueprint", start:1, duration:2, color:"#3366FF"},
+    {name:"Agentic Execution", start:3, duration:6, color:"#288183"},
+    {name:"Hardening & Validation", start:9, duration:2, color:"#F7675E"},
+    {name:"Transition & Closeout", start:11, duration:1, color:"#2C8F92"}
+  ]);
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

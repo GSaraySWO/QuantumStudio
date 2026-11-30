@@ -139,7 +139,11 @@ export const modernization = {
     },
     placeholderTitle: 'Contenido de ejemplo (marcador de posición)',
     placeholderNote:
-      'Este informe no es real. El contenido definitivo (hallazgos, deuda técnica y recomendaciones) se incorporará en una fase posterior y reemplazará este marcador.',
+      'Este es un reporte estático de ejemplo de la tecnología seleccionada, no el resultado real de la evaluación simulada. Su contenido se muestra en el idioma original.',
+    openFullscreen: 'Mostrar en pantalla completa',
+    previewTitle: 'Reporte de ejemplo de {name}',
+    sampleLoading: 'Cargando el reporte de ejemplo…',
+    sampleErrorTitle: 'No se pudo cargar el reporte de ejemplo',
     placeholderSections: {
       findings: 'Hallazgos de la evaluación',
       debt: 'Deuda técnica identificada',

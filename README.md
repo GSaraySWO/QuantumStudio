@@ -21,6 +21,25 @@ npm run build
 npm run preview      # http://localhost:4173
 ```
 
+## Modernization sample reports
+
+After the simulated assessment completes, `/modernizacion/informe` embeds a static sample report for the selected technology. **Mostrar en pantalla completa** opens the same report in a new tab or window, without Quantum Studio's interface (not the browser Fullscreen API).
+
+| Technology | Catalog examples | Report |
+|------------|------------------|--------|
+| COBOL / IBM z/OS | legacy-01, legacy-02, legacy-03 | `public/qam/report/Cobol/pages/index.html` |
+| Java 8 / Spring | legacy-04, legacy-05, legacy-06 | `public/qam/report/Java/pages/index.html` |
+| Oracle Forms | legacy-07, legacy-08 | `public/qam/report/Oracle/pages/index.html` |
+| Visual Basic 6 / SQL Server | legacy-09, legacy-10, legacy-15 | `public/qam/report/Vb6/pages/index.html` |
+| .NET Framework 3.5 | legacy-11, legacy-12 | `public/qam/report/Net/pages/index.html` |
+| PHP 5 / MySQL | legacy-13, legacy-14 | `public/qam/report/Php/pages/index.html` |
+
+Node reports are not assigned because there are no Node.js examples in the current catalog. Sample report contents are not generated or personalized by the simulation and remain in their original language.
+
+Publish all report directories, including their CSS, JavaScript and linked pages. Vite copies `public/qam/report` to `dist/qam/report`; serve those files directly rather than rewriting their URLs to the SPA entry point. The application verifies the report document before embedding it and offers a visible error and retry if unavailable.
+
+These trusted local reports use a normal same-origin iframe to preserve their scripts, storage and navigation. Their existing external Chart.js, font and image dependencies require connectivity and compatible hosting security headers; the optional CSP below may need a report-specific policy to allow those dependencies and inline scripts.
+
 ## Demo query parameters
 
 Add these to any URL, for example `http://localhost:5173/?velocidad=4&fallo=evaluacion:5`.

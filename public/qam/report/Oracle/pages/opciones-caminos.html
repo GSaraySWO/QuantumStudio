@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Options and Paths — F&C</title>
+  <link rel="stylesheet" href="../report.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3"></script>
+</head>
+<body>
+<button class="mobile-toggle" aria-label="Menu">☰</button>
+<div class="report-layout">
+  <aside class="report-sidebar">
+    <div class="logo">Quantum App Modernization</div>
+    <nav>
+      <a href="index.html">Executive Summary</a>
+      <a href="estado-actual.html">Current State</a>
+      <a href="radar-brechas.html">Gap Radar</a>
+      <a href="riesgos-cuantificados.html">Quantified Risks</a>
+      <a href="oportunidad.html">Opportunity</a>
+      <a href="opciones-caminos.html" class="active">Options and Paths</a>
+      <a href="inversion-retorno.html">Investment and Return</a>
+      <a href="proximos-pasos.html">Next Steps</a>
+    </nav>
+    <div style="margin-top:auto; padding-top:var(--sp-6); border-top:1px solid var(--border-default);"><small style="color:var(--text-muted);">QBank<br>2026-07-06</small></div>
+  </aside>
+  <main class="report-main">
+    <img src="https://www.softwareone.com/-/media/images/logos/softwareone-logo-blk.svg" alt="SoftwareOne" class="swo-logo">
+    <h1>Options and Paths</h1>
+    <p class="subtitle">F&C — What are my options?</p>
+    <section>
+      <h2>What options exist?</h2>
+      <p>The assessment identifies 2 possible paths, each with a different balance of investment, outcome, and risk.</p>
+      <div class="chart-container">
+        <div class="chart-title">Investment vs Valor Entregado</div>
+        <canvas id="quadrant-chart"></canvas>
+      </div>
+    </section>
+    <section>
+      <h2>Option Details</h2>
+      <div class="section-card" style="margin-bottom:var(--sp-6);">
+        <h3 style="color:var(--brand-primary);">Option A: Modular Rebuild (Recomendada)</h3>
+        <table class="report-table">
+          <tbody>
+            <tr><td><strong>What is done</strong></td><td>Rebuild by business domains on a modern and secure platform</td></tr>
+            <tr><td><strong>Duration</strong></td><td>12 weeks</td></tr>
+            <tr><td><strong>Size</strong></td><td>M</td></tr>
+            <tr><td><strong>Investment</strong></td><td>USD 55,000</td></tr>
+            <tr><td><strong>Sizing</strong></td><td>19,200 WU · 5,500 QC</td></tr>
+            <tr><td><strong>Debt resolved</strong></td><td>100%</td></tr>
+            <tr><td><strong>Risk</strong></td><td><span class="badge badge--warning">Medio</span></td></tr>
+            <tr><td><strong>Ideal for</strong></td><td>Organizations seeking a definitive solution without additional future projects</td></tr>
+          </tbody>
+        </table>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:var(--sp-4); margin-top:var(--sp-4);">
+          <div>
+            <div style="font-size:0.714rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--verde-7); margin-bottom:var(--sp-2);">Advantages</div>
+            <ul style="margin:0; padding-left:var(--sp-5); font-size:0.857rem; line-height:1.5; display:flex; flex-direction:column; gap:var(--sp-1);">
+              <li>Eliminates 100% of technical debt (debt score drops below <10 post-migration)</li>
+              <li>Fully modern and maintainable stack (.NET 8, EF Core, CI/CD)</li>
+              <li>Domain-modular architecture — future changes are localized</li>
+              <li>SQL Injection, reversible passwords, and vendored DLLs are fully eliminated</li>
+              <li>Cloud-ready from day one (containerizable, stateless)</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-size:0.714rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--rojo-7); margin-bottom:var(--sp-2);">Disadvantages</div>
+            <ul style="margin:0; padding-left:var(--sp-5); font-size:0.857rem; line-height:1.5; display:flex; flex-direction:column; gap:var(--sp-1);">
+              <li>Higher initial investment vs. refactor</li>
+              <li>Risk of undocumented functionality loss (87 WebForms with code-behind logic)</li>
+              <li>Requires an available functional SME to validate parity</li>
+              <li>Longer timeline than the conservative alternative</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-size:0.714rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:var(--sp-2);">Prerequisites</div>
+            <ul style="margin:0; padding-left:var(--sp-5); font-size:0.857rem; line-height:1.5; display:flex; flex-direction:column; gap:var(--sp-1);">
+              <li>1 technical SME disponible durante Sprint 0 + Ola 1</li>
+              <li>1 functional SME available during Wave 2 (parity validation)</li>
+              <li>Access to the Oracle development DB</li>
+              <li>Feed NuGet privado accesible (GestionSecurity.Proxy)</li>
+              <li>Documentation or access to the HerramientaEncripcion algorithm</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="section-card" style="margin-bottom:var(--sp-6);">
+        <h3 style="color:var(--brand-primary);">Option B: Conservative Modernization</h3>
+        <table class="report-table">
+          <tbody>
+            <tr><td><strong>What is done</strong></td><td>Upgrade the platform and reorganize existing code while preserving logic</td></tr>
+            <tr><td><strong>Duration</strong></td><td>10-12 weeks</td></tr>
+            <tr><td><strong>Size</strong></td><td>M</td></tr>
+            <tr><td><strong>Sizing</strong></td><td>13,300 WU</td></tr>
+            <tr><td><strong>Investment</strong></td><td>Lower than Option A (estimate subject to confirmation)</td></tr>
+            <tr><td><strong>Debt resolved</strong></td><td>~50%</td></tr>
+            <tr><td><strong>Risk</strong></td><td><span class="badge badge--warning">Medio</span></td></tr>
+            <tr><td><strong>Ideal for</strong></td><td>Budget-constrained, accepts partial outcome with possible future intervention</td></tr>
+          </tbody>
+        </table>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:var(--sp-4); margin-top:var(--sp-4);">
+          <div>
+            <div style="font-size:0.714rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--verde-7); margin-bottom:var(--sp-2);">Advantages</div>
+            <ul style="margin:0; padding-left:var(--sp-5); font-size:0.857rem; line-height:1.5; display:flex; flex-direction:column; gap:var(--sp-1);">
+              <li>Lower total effort (13,300 WU vs 19,200 WU)</li>
+              <li>Potentially shorter timeline</li>
+              <li>Preserves existing business logic (lower functional regression risk)</li>
+              <li>Smaller team (4 vs. 6 people)</li>
+              <li>Resolves critical blockers (SQL Injection, runtime EOL, Oracle Unmanaged)</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-size:0.714rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--rojo-7); margin-bottom:var(--sp-2);">Disadvantages</div>
+            <ul style="margin:0; padding-left:var(--sp-5); font-size:0.857rem; line-height:1.5; display:flex; flex-direction:column; gap:var(--sp-1);">
+              <li>Residual architectural debt: God Classes are refactored but logic remains concentrated</li>
+              <li>Frontend server-rendered (Razor Pages) menos flexible que un SPA</li>
+              <li>Does not reach full cloud-native level (partial statelessness, basic observability)</li>
+              <li>Post-migration score remains ~6/10 (vs. ~8.5/10 for Rebuild) — may require future intervention</li>
+              <li>FWWB_ClassLibrary still needs replacement (.NET 8 compatibility risk)</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-size:0.714rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:var(--sp-2);">Prerequisites</div>
+            <ul style="margin:0; padding-left:var(--sp-5); font-size:0.857rem; line-height:1.5; display:flex; flex-direction:column; gap:var(--sp-1);">
+              <li>1 technical SME available (minimum Wave 1 to validate Extract Class)</li>
+              <li>Access to the Oracle development DB</li>
+              <li>Feed NuGet privado accesible</li>
+              <li>Resolution of HerramientaEncripcion (same prerequisite as Option A)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Comparison</h2>
+      <table class="report-table">
+        <thead><tr><th>Aspect</th><th>Option A: Rebuild</th><th>Option B: Conservative</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Investment</strong></td><td>USD 55,000</td><td>To be confirmed (lower than Option A)</td></tr>
+          <tr><td><strong>Duration</strong></td><td>12 weeks</td><td>10-12 weeks</td></tr>
+          <tr><td><strong>WU estimadas</strong></td><td>19,200</td><td>13,300</td></tr>
+          <tr><td><strong>Debt resolved</strong></td><td>100%</td><td>~50%</td></tr>
+          <tr><td><strong>Post-project score</strong></td><td>~8.5 / 10</td><td>~6 / 10</td></tr>
+          <tr><td><strong>Needs a future project</strong></td><td>No</td><td>Probably yes</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Recommended Option</h2>
+      <div class="callout callout--brand">
+        <p><strong>Option A: Modular Rebuild</strong></p>
+        <p>QuickScan's recommended option for this case is Modular Rebuild: 19,200 WU, 5,500 QC, Quantum M package, and 12-week execution.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Conclusions</h2>
+      <div class="section-card">
+        <ol style="padding-left:var(--sp-4); display:flex; flex-direction:column; gap:var(--sp-3);">
+          <li><strong>Two viable options:</strong> Option A resolves everything; Option B resolves urgency but leaves debt.</li>
+          <li><strong>Recommended Option A:</strong> It is the alternative used for the final proposal (5,500 QC).</li>
+          <li><strong>Both share Security Sprint 0:</strong> Immediate value guaranteed in both paths.</li>
+        </ol>
+      </div>
+    </section>
+    <footer style="margin-top:var(--sp-12); padding-top:var(--sp-6); border-top:1px solid var(--border-default); color:var(--text-muted); font-size:0.857rem;">Analysis prepared by SoftwareOne · 2026-07-06</footer>
+  </main>
+</div>
+<script src="../report.js"></script>
+<script>
+  const colors = getFrontierColors();
+  frontierChartDefaults();
+  new Chart(document.getElementById('quadrant-chart'), {
+    type:'scatter',
+    data:{ datasets:[{ data:[{x:0.6,y:0.85},{x:0.4,y:0.6}], backgroundColor:[colors.brand, colors.warning], pointRadius:14, pointHoverRadius:17 }] },
+    options:{ responsive:true, scales:{ x:{min:0,max:1,title:{display:true,text:'Investment (lower to higher)'},grid:{color:'#DADBDB'}}, y:{min:0,max:1,title:{display:true,text:'Delivered Value (lower to higher)'},grid:{color:'#DADBDB'}} }, plugins:{ legend:{display:false}, tooltip:{callbacks:{label:(ctx)=>["Option A: Rebuild","Option B: Conservative"][ctx.dataIndex]}}, annotation:{annotations:{vLine:{type:'line',xMin:0.5,xMax:0.5,yMin:0,yMax:1,borderColor:'#DADBDB',borderDash:[4,4]},hLine:{type:'line',yMin:0.5,yMax:0.5,xMin:0,xMax:1,borderColor:'#DADBDB',borderDash:[4,4]}}} } }
+  });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

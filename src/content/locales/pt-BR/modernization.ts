@@ -138,7 +138,11 @@ export const modernization: Messages['modernization'] = {
     },
     placeholderTitle: 'Conteúdo de exemplo (espaço reservado)',
     placeholderNote:
-      'Este relatório não é real. O conteúdo definitivo (achados, dívida técnica e recomendações) será incorporado em uma fase posterior e substituirá este espaço reservado.',
+      'Este é um relatório estático de exemplo da tecnologia selecionada, não o resultado real da avaliação simulada. Seu conteúdo é exibido no idioma original.',
+    openFullscreen: 'Mostrar em tela cheia',
+    previewTitle: 'Relatório de exemplo de {name}',
+    sampleLoading: 'Carregando o relatório de exemplo…',
+    sampleErrorTitle: 'Não foi possível carregar o relatório de exemplo',
     placeholderSections: {
       findings: 'Achados da avaliação',
       debt: 'Dívida técnica identificada',

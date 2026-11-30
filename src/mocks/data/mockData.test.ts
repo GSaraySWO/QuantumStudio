@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ICON_MAP } from '@/components/common/IconByKey'
 import { assessmentSteps, generationSteps } from '@/domain/steps'
+import { sampleReportUrl } from '@/domain/catalog/sampleReports'
 import type { BusinessCriticality, Complexity, LegacyTechnology, TemplateId } from '@/types'
 import { expectKeysResolveInAllLocales, tFor } from '@/test/localeFixtures'
 import { assessmentActivityKeys, generationActivityKeys } from './activityMessages'
@@ -19,6 +20,10 @@ describe('legacyApplications (9.3)', () => {
   it('tiene 15 entradas con ids únicos', () => {
     expect(legacyApplications).toHaveLength(15)
     expect(new Set(legacyApplications.map((a) => a.id)).size).toBe(15)
+  })
+  it('cada ejemplo resuelve al reporte correspondiente a su tecnologia', () => {
+    const folders = ['Cobol', 'Cobol', 'Cobol', 'Java', 'Java', 'Java', 'Oracle', 'Oracle', 'Vb6', 'Vb6', 'Net', 'Net', 'Php', 'Php', 'Vb6']
+    expect(legacyApplications.map((app) => sampleReportUrl(app.technology))).toEqual(folders.map((folder) => `/qam/report/${folder}/pages/index.html`))
   })
   it('cubre las 6 pilas, las 4 complejidades y las 4 criticidades', () => {
     const stacks: LegacyTechnology[] = ['cobol-zos', 'java8-spring', 'oracle-forms', 'vb6-sqlserver', 'dotnet35', 'php5-mysql']

@@ -68,7 +68,7 @@ export const modernizationCopy = {
     },
     placeholderTitle: 'Contenido de ejemplo (marcador de posición)',
     placeholderNote:
-      'Este informe no es real. El contenido definitivo (hallazgos, deuda técnica y recomendaciones) se incorporará en una fase posterior y reemplazará este marcador.',
+      'Este es un reporte estático de ejemplo de la tecnología seleccionada, no el resultado real de la evaluación simulada. Su contenido se muestra en el idioma original.',
     placeholderSections: ['Hallazgos de la evaluación', 'Deuda técnica identificada', 'Recomendaciones de modernización'],
     restart: 'Reiniciar',
     backToStart: 'Volver al inicio',
